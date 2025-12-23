@@ -1,0 +1,15 @@
+data:
+  test:
+    test_dataset_name: RAP2
+    test_sample_num: 495
+  train:
+    ips:
+      ips_mean: 762.1569213867188
+      ips_std: 36.2595100402832
+    train_dataset_name: Market1501_PA100k_PETA
+    train_sample_num: 3612
+epoch: '60'
+paddle_version: 2.4.2
+time:
+  time_consuming_second: 9396.0
+  time_consuming_style: 0 day 2:36:36

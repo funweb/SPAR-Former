@@ -12,9 +12,11 @@ This repository contains the code I used while writing the research manuscript. 
 
 ## File Structure
 
-## Usage Instructions
-
-## Copyright and License
+```bash
+- config-def: Folder storing bash processing files for training definitions of different methods across various datasets;
+- LY_cus: Folder containing files related to virtual environments, visualization, hyperparameter configurations, and other information;
+```
+Note: For additional practical methods, refer to the `paddleclas` framework. This project is based on further optimization research conducted on the `paddleclas` framework.
 
 ## Contact Information
 

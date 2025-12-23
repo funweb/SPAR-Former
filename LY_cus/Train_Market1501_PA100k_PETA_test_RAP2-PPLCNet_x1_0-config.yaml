@@ -1,0 +1,159 @@
+Arch:
+  class_num: 40
+  drop_path_rate: 0.1
+  head_init_scale: 1.0
+  layer_scale_init_value: 1e-06
+  name: PPLCNet_x1_0
+  pretrained: true
+DataLoader:
+  Eval:
+    dataset:
+      cls_label_path: ../upar_challenge/data/UPAR_dataset/Train_Market1501_PA100k_PETA_test_RAP2_test.txt
+      image_root: /home/musk/project/code/Paddle_attribute/upar_challenge/data
+      label_ratio: true
+      name: MultiLabelDataset
+      transform_ops:
+        DecodeImage:
+          channel_first: false
+          to_rgb: true
+        NormalizeImage:
+          mean:
+          - 0.485
+          - 0.456
+          - 0.406
+          order: null
+          scale: 1.0/255.0
+          std:
+          - 0.229
+          - 0.224
+          - 0.225
+        ResizeImage:
+          size:
+          - 192
+          - 256
+    loader:
+      num_workers: 4
+      use_shared_memory: true
+    sampler:
+      batch_size: 32
+      drop_last: false
+      name: DistributedBatchSampler
+      shuffle: false
+  Train:
+    dataset:
+      cls_label_path: ../upar_challenge/data/UPAR_dataset/Train_Market1501_PA100k_PETA_test_RAP2_trainval.txt
+      image_root: /home/musk/project/code/Paddle_attribute/upar_challenge/data
+      label_ratio: true
+      name: MultiLabelDataset
+      transform_ops:
+        DecodeImage:
+          channel_first: false
+          to_rgb: true
+        NormalizeImage:
+          mean:
+          - 0.485
+          - 0.456
+          - 0.406
+          order: null
+          scale: 1.0/255.0
+          std:
+          - 0.229
+          - 0.224
+          - 0.225
+        Padv2:
+          fill_value: 0
+          pad_mode: 1
+          size:
+          - 212
+          - 276
+        RandFlipImage:
+          flip_code: 1
+        RandomCropImage:
+          size:
+          - 192
+          - 256
+        ResizeImage:
+          size:
+          - 192
+          - 256
+    loader:
+      num_workers: 4
+      use_shared_memory: true
+    sampler:
+      batch_size: 32
+      drop_last: true
+      name: DistributedBatchSampler
+      shuffle: true
+EMA:
+  decay: 0.9999
+Global:
+  checkpoints: None
+  device: gpu
+  epochs: 60
+  eval_during_train: true
+  eval_interval: 6
+  image_shape:
+  - 3
+  - 256
+  - 192
+  output_dir: ./output/Train_Market1501_PA100k_PETA_test_RAP2
+  pretrained_model: None
+  print_batch_step: 722
+  save_inference_dir: ./inference
+  save_interval: 30
+  use_multilabel: true
+  use_visualdl: false
+Infer:
+  PostProcess:
+    glasses_threshold: 0.3
+    hold_threshold: 0.6
+    name: PersonAttribute
+    threshold: 0.5
+  batch_size: 10
+  infer_imgs: LY_cus/dataset_test/PULC/pulc_demo_imgs/person_attribute
+  transforms:
+    DecodeImage:
+      channel_first: false
+      to_rgb: true
+    NormalizeImage:
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      order: null
+      scale: 1.0/255.0
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    ResizeImage:
+      size:
+      - 192
+      - 256
+    ToCHWImage: None
+Loss:
+  Eval:
+    MultiLabelLoss:
+      size_sum: true
+      weight: 1.0
+      weight_ratio: true
+  Train:
+    MultiLabelLoss:
+      size_sum: true
+      weight: 1.0
+      weight_ratio: true
+Metric:
+  Eval:
+    ATTRMetric: None
+Optimizer:
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 1e-08
+  lr:
+    learning_rate: 0.0001
+    name: Cosine
+    warmup_epoch: 5
+  name: AdamW
+  one_dim_param_no_weight_decay: true
+  weight_decay: 0.05
+profiler_options: None

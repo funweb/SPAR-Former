@@ -1,0 +1,893 @@
+===========================================================
+==        PaddleClas is powered by PaddlePaddle !        ==
+===========================================================
+==                                                       ==
+==   For more info please go to the following website.   ==
+==                                                       ==
+==       https://github.com/PaddlePaddle/PaddleClas      ==
+===========================================================
+
+[2023/10/17 05:16:58] ppcls INFO: Arch : 
+[2023/10/17 05:16:58] ppcls INFO:     class_num : 40
+[2023/10/17 05:16:58] ppcls INFO:     drop_path_rate : 0.1
+[2023/10/17 05:16:58] ppcls INFO:     head_init_scale : 1.0
+[2023/10/17 05:16:58] ppcls INFO:     layer_scale_init_value : 1e-06
+[2023/10/17 05:16:58] ppcls INFO:     name : PPLCNet_x1_0
+[2023/10/17 05:16:58] ppcls INFO:     pretrained : True
+[2023/10/17 05:16:58] ppcls INFO: DataLoader : 
+[2023/10/17 05:16:58] ppcls INFO:     Eval : 
+[2023/10/17 05:16:58] ppcls INFO:         dataset : 
+[2023/10/17 05:16:58] ppcls INFO:             cls_label_path : ../upar_challenge/data/UPAR_dataset/Train_Market1501_test_PA100k_PETA_RAP2_test.txt
+[2023/10/17 05:16:58] ppcls INFO:             image_root : /home/musk/project/code/Paddle_attribute/upar_challenge/data
+[2023/10/17 05:16:58] ppcls INFO:             label_ratio : True
+[2023/10/17 05:16:58] ppcls INFO:             name : MultiLabelDataset
+[2023/10/17 05:16:58] ppcls INFO:             transform_ops : 
+[2023/10/17 05:16:58] ppcls INFO:                 DecodeImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     channel_first : False
+[2023/10/17 05:16:58] ppcls INFO:                     to_rgb : True
+[2023/10/17 05:16:58] ppcls INFO:                 ResizeImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     size : [192, 256]
+[2023/10/17 05:16:58] ppcls INFO:                 NormalizeImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2023/10/17 05:16:58] ppcls INFO:                     order : 
+[2023/10/17 05:16:58] ppcls INFO:                     scale : 1.0/255.0
+[2023/10/17 05:16:58] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2023/10/17 05:16:58] ppcls INFO:         loader : 
+[2023/10/17 05:16:58] ppcls INFO:             num_workers : 4
+[2023/10/17 05:16:58] ppcls INFO:             use_shared_memory : True
+[2023/10/17 05:16:58] ppcls INFO:         sampler : 
+[2023/10/17 05:16:58] ppcls INFO:             batch_size : 32
+[2023/10/17 05:16:58] ppcls INFO:             drop_last : False
+[2023/10/17 05:16:58] ppcls INFO:             name : DistributedBatchSampler
+[2023/10/17 05:16:58] ppcls INFO:             shuffle : False
+[2023/10/17 05:16:58] ppcls INFO:     Train : 
+[2023/10/17 05:16:58] ppcls INFO:         dataset : 
+[2023/10/17 05:16:58] ppcls INFO:             cls_label_path : ../upar_challenge/data/UPAR_dataset/Train_Market1501_test_PA100k_PETA_RAP2_trainval.txt
+[2023/10/17 05:16:58] ppcls INFO:             image_root : /home/musk/project/code/Paddle_attribute/upar_challenge/data
+[2023/10/17 05:16:58] ppcls INFO:             label_ratio : True
+[2023/10/17 05:16:58] ppcls INFO:             name : MultiLabelDataset
+[2023/10/17 05:16:58] ppcls INFO:             transform_ops : 
+[2023/10/17 05:16:58] ppcls INFO:                 DecodeImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     channel_first : False
+[2023/10/17 05:16:58] ppcls INFO:                     to_rgb : True
+[2023/10/17 05:16:58] ppcls INFO:                 ResizeImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     size : [192, 256]
+[2023/10/17 05:16:58] ppcls INFO:                 Padv2 : 
+[2023/10/17 05:16:58] ppcls INFO:                     fill_value : 0
+[2023/10/17 05:16:58] ppcls INFO:                     pad_mode : 1
+[2023/10/17 05:16:58] ppcls INFO:                     size : [212, 276]
+[2023/10/17 05:16:58] ppcls INFO:                 RandomCropImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     size : [192, 256]
+[2023/10/17 05:16:58] ppcls INFO:                 RandFlipImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     flip_code : 1
+[2023/10/17 05:16:58] ppcls INFO:                 NormalizeImage : 
+[2023/10/17 05:16:58] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2023/10/17 05:16:58] ppcls INFO:                     order : 
+[2023/10/17 05:16:58] ppcls INFO:                     scale : 1.0/255.0
+[2023/10/17 05:16:58] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2023/10/17 05:16:58] ppcls INFO:         loader : 
+[2023/10/17 05:16:58] ppcls INFO:             num_workers : 4
+[2023/10/17 05:16:58] ppcls INFO:             use_shared_memory : True
+[2023/10/17 05:16:58] ppcls INFO:         sampler : 
+[2023/10/17 05:16:58] ppcls INFO:             batch_size : 32
+[2023/10/17 05:16:58] ppcls INFO:             drop_last : True
+[2023/10/17 05:16:58] ppcls INFO:             name : DistributedBatchSampler
+[2023/10/17 05:16:58] ppcls INFO:             shuffle : True
+[2023/10/17 05:16:58] ppcls INFO: EMA : 
+[2023/10/17 05:16:58] ppcls INFO:     decay : 0.9999
+[2023/10/17 05:16:59] ppcls INFO: ------------------------------------------------------------
+[2023/10/17 05:16:59] ppcls INFO: Global : 
+[2023/10/17 05:16:59] ppcls INFO:     checkpoints : None
+[2023/10/17 05:16:59] ppcls INFO:     device : gpu
+[2023/10/17 05:16:59] ppcls INFO:     epochs : 60
+[2023/10/17 05:16:59] ppcls INFO:     eval_during_train : True
+[2023/10/17 05:16:59] ppcls INFO:     eval_interval : 6
+[2023/10/17 05:16:59] ppcls INFO:     image_shape : [3, 256, 192]
+[2023/10/17 05:16:59] ppcls INFO:     output_dir : ./output/Train_Market1501_test_PA100k_PETA_RAP2
+[2023/10/17 05:16:59] ppcls INFO:     pretrained_model : None
+[2023/10/17 05:16:59] ppcls INFO:     print_batch_step : 101
+[2023/10/17 05:16:59] ppcls INFO:     save_inference_dir : ./inference
+[2023/10/17 05:16:59] ppcls INFO:     save_interval : 30
+[2023/10/17 05:16:59] ppcls INFO:     use_multilabel : True
+[2023/10/17 05:16:59] ppcls INFO:     use_visualdl : False
+[2023/10/17 05:16:59] ppcls INFO: Infer : 
+[2023/10/17 05:16:59] ppcls INFO:     PostProcess : 
+[2023/10/17 05:16:59] ppcls INFO:         glasses_threshold : 0.3
+[2023/10/17 05:16:59] ppcls INFO:         hold_threshold : 0.6
+[2023/10/17 05:16:59] ppcls INFO:         name : PersonAttribute
+[2023/10/17 05:16:59] ppcls INFO:         threshold : 0.5
+[2023/10/17 05:16:59] ppcls INFO:     batch_size : 10
+[2023/10/17 05:16:59] ppcls INFO:     infer_imgs : LY_cus/dataset_test/PULC/pulc_demo_imgs/person_attribute
+[2023/10/17 05:16:59] ppcls INFO:     transforms : 
+[2023/10/17 05:16:59] ppcls INFO:         DecodeImage : 
+[2023/10/17 05:16:59] ppcls INFO:             channel_first : False
+[2023/10/17 05:16:59] ppcls INFO:             to_rgb : True
+[2023/10/17 05:16:59] ppcls INFO:         ResizeImage : 
+[2023/10/17 05:16:59] ppcls INFO:             size : [192, 256]
+[2023/10/17 05:16:59] ppcls INFO:         NormalizeImage : 
+[2023/10/17 05:16:59] ppcls INFO:             mean : [0.485, 0.456, 0.406]
+[2023/10/17 05:16:59] ppcls INFO:             order : 
+[2023/10/17 05:16:59] ppcls INFO:             scale : 1.0/255.0
+[2023/10/17 05:16:59] ppcls INFO:             std : [0.229, 0.224, 0.225]
+[2023/10/17 05:16:59] ppcls INFO:         ToCHWImage : None
+[2023/10/17 05:16:59] ppcls INFO: Loss : 
+[2023/10/17 05:16:59] ppcls INFO:     Eval : 
+[2023/10/17 05:16:59] ppcls INFO:         MultiLabelLoss : 
+[2023/10/17 05:16:59] ppcls INFO:             size_sum : True
+[2023/10/17 05:16:59] ppcls INFO:             weight : 1.0
+[2023/10/17 05:16:59] ppcls INFO:             weight_ratio : True
+[2023/10/17 05:16:59] ppcls INFO:     Train : 
+[2023/10/17 05:16:59] ppcls INFO:         MultiLabelLoss : 
+[2023/10/17 05:16:59] ppcls INFO:             size_sum : True
+[2023/10/17 05:16:59] ppcls INFO:             weight : 1.0
+[2023/10/17 05:16:59] ppcls INFO:             weight_ratio : True
+[2023/10/17 05:16:59] ppcls INFO: Metric : 
+[2023/10/17 05:16:59] ppcls INFO:     Eval : 
+[2023/10/17 05:16:59] ppcls INFO:         ATTRMetric : None
+[2023/10/17 05:16:59] ppcls INFO: Optimizer : 
+[2023/10/17 05:16:59] ppcls INFO:     beta1 : 0.9
+[2023/10/17 05:16:59] ppcls INFO:     beta2 : 0.999
+[2023/10/17 05:16:59] ppcls INFO:     epsilon : 1e-08
+[2023/10/17 05:16:59] ppcls INFO:     lr : 
+[2023/10/17 05:16:59] ppcls INFO:         learning_rate : 0.0001
+[2023/10/17 05:16:59] ppcls INFO:         name : Cosine
+[2023/10/17 05:16:59] ppcls INFO:         warmup_epoch : 5
+[2023/10/17 05:16:59] ppcls INFO:     name : AdamW
+[2023/10/17 05:16:59] ppcls INFO:     one_dim_param_no_weight_decay : True
+[2023/10/17 05:16:59] ppcls INFO:     weight_decay : 0.05
+[2023/10/17 05:16:59] ppcls INFO: profiler_options : None
+[2023/10/17 05:16:59] ppcls INFO: train with paddle 2.4.2 and device Place(gpu:0)
+[2023/10/17 05:17:00] ppcls INFO: Found /home/musk/.paddleclas/weights/PPLCNet_x1_0_pretrained.pdparams
+[2023/10/17 05:17:00] ppcls WARNING: The training strategy provided by PaddleClas is based on 8 gpus. But the number of gpu is 1 in current training. Please modify the stategy (learning rate, batch size and so on) if use this config to train.
+[2023/10/17 05:17:00] ppcls INFO: [Train][Epoch 1/60][Iter: 0/509]lr(LinearWarmup): 0.00000004, MultiLabelLoss: 35.48084, loss: 35.48084, batch_cost: 0.31720s, reader_cost: 0.21275, ips: 100.88251 samples/s, eta: 2:41:27
+[2023/10/17 05:17:04] ppcls INFO: [Train][Epoch 1/60][Iter: 101/509]lr(LinearWarmup): 0.00000401, MultiLabelLoss: 34.89609, loss: 34.89609, batch_cost: 0.04120s, reader_cost: 0.00012, ips: 776.63989 samples/s, eta: 0:20:54
+[2023/10/17 05:17:08] ppcls INFO: [Train][Epoch 1/60][Iter: 202/509]lr(LinearWarmup): 0.00000798, MultiLabelLoss: 33.65902, loss: 33.65902, batch_cost: 0.04065s, reader_cost: 0.00013, ips: 787.16372 samples/s, eta: 0:20:33
+[2023/10/17 05:17:12] ppcls INFO: [Train][Epoch 1/60][Iter: 303/509]lr(LinearWarmup): 0.00001194, MultiLabelLoss: 31.97794, loss: 31.97794, batch_cost: 0.04111s, reader_cost: 0.00013, ips: 778.41114 samples/s, eta: 0:20:43
+[2023/10/17 05:17:17] ppcls INFO: [Train][Epoch 1/60][Iter: 404/509]lr(LinearWarmup): 0.00001591, MultiLabelLoss: 30.12294, loss: 30.12294, batch_cost: 0.04105s, reader_cost: 0.00013, ips: 779.55478 samples/s, eta: 0:20:37
+[2023/10/17 05:17:21] ppcls INFO: [Train][Epoch 1/60][Iter: 505/509]lr(LinearWarmup): 0.00001988, MultiLabelLoss: 28.50694, loss: 28.50694, batch_cost: 0.04100s, reader_cost: 0.00013, ips: 780.48037 samples/s, eta: 0:20:31
+[2023/10/17 05:17:21] ppcls INFO: [Train][Epoch 1/60][Avg]MultiLabelLoss: 28.46113, loss: 28.46113
+[2023/10/17 05:17:21] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:17:21] ppcls INFO: [Train][Epoch 2/60][Iter: 0/509]lr(LinearWarmup): 0.00002004, MultiLabelLoss: 21.38444, loss: 21.38444, batch_cost: 0.04149s, reader_cost: 0.00055, ips: 771.23907 samples/s, eta: 0:20:46
+[2023/10/17 05:17:25] ppcls INFO: [Train][Epoch 2/60][Iter: 101/509]lr(LinearWarmup): 0.00002401, MultiLabelLoss: 20.33253, loss: 20.33253, batch_cost: 0.04039s, reader_cost: 0.00013, ips: 792.27826 samples/s, eta: 0:20:08
+[2023/10/17 05:17:30] ppcls INFO: [Train][Epoch 2/60][Iter: 202/509]lr(LinearWarmup): 0.00002798, MultiLabelLoss: 19.79677, loss: 19.79677, batch_cost: 0.04133s, reader_cost: 0.00014, ips: 774.31908 samples/s, eta: 0:20:32
+[2023/10/17 05:17:34] ppcls INFO: [Train][Epoch 2/60][Iter: 303/509]lr(LinearWarmup): 0.00003194, MultiLabelLoss: 19.24217, loss: 19.24217, batch_cost: 0.04155s, reader_cost: 0.00014, ips: 770.14556 samples/s, eta: 0:20:35
+[2023/10/17 05:17:38] ppcls INFO: [Train][Epoch 2/60][Iter: 404/509]lr(LinearWarmup): 0.00003591, MultiLabelLoss: 18.73423, loss: 18.73423, batch_cost: 0.04162s, reader_cost: 0.00013, ips: 768.83841 samples/s, eta: 0:20:33
+[2023/10/17 05:17:42] ppcls INFO: [Train][Epoch 2/60][Iter: 505/509]lr(LinearWarmup): 0.00003988, MultiLabelLoss: 18.20906, loss: 18.20906, batch_cost: 0.04178s, reader_cost: 0.00013, ips: 765.99630 samples/s, eta: 0:20:33
+[2023/10/17 05:17:42] ppcls INFO: [Train][Epoch 2/60][Avg]MultiLabelLoss: 18.19469, loss: 18.19469
+[2023/10/17 05:17:43] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:17:43] ppcls INFO: [Train][Epoch 3/60][Iter: 0/509]lr(LinearWarmup): 0.00004004, MultiLabelLoss: 15.83504, loss: 15.83504, batch_cost: 0.04229s, reader_cost: 0.00059, ips: 756.60971 samples/s, eta: 0:20:48
+[2023/10/17 05:17:47] ppcls INFO: [Train][Epoch 3/60][Iter: 101/509]lr(LinearWarmup): 0.00004401, MultiLabelLoss: 15.07086, loss: 15.07086, batch_cost: 0.04099s, reader_cost: 0.00013, ips: 780.71321 samples/s, eta: 0:20:05
+[2023/10/17 05:17:51] ppcls INFO: [Train][Epoch 3/60][Iter: 202/509]lr(LinearWarmup): 0.00004798, MultiLabelLoss: 14.74793, loss: 14.74793, batch_cost: 0.04108s, reader_cost: 0.00013, ips: 778.91809 samples/s, eta: 0:20:04
+[2023/10/17 05:17:55] ppcls INFO: [Train][Epoch 3/60][Iter: 303/509]lr(LinearWarmup): 0.00005194, MultiLabelLoss: 14.37579, loss: 14.37579, batch_cost: 0.04110s, reader_cost: 0.00013, ips: 778.52936 samples/s, eta: 0:20:00
+[2023/10/17 05:18:00] ppcls INFO: [Train][Epoch 3/60][Iter: 404/509]lr(LinearWarmup): 0.00005591, MultiLabelLoss: 14.07009, loss: 14.07009, batch_cost: 0.04096s, reader_cost: 0.00013, ips: 781.23840 samples/s, eta: 0:19:52
+[2023/10/17 05:18:04] ppcls INFO: [Train][Epoch 3/60][Iter: 505/509]lr(LinearWarmup): 0.00005988, MultiLabelLoss: 13.73731, loss: 13.73731, batch_cost: 0.04085s, reader_cost: 0.00013, ips: 783.32402 samples/s, eta: 0:19:45
+[2023/10/17 05:18:04] ppcls INFO: [Train][Epoch 3/60][Avg]MultiLabelLoss: 13.72898, loss: 13.72898
+[2023/10/17 05:18:04] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:18:04] ppcls INFO: [Train][Epoch 4/60][Iter: 0/509]lr(LinearWarmup): 0.00006004, MultiLabelLoss: 11.91353, loss: 11.91353, batch_cost: 0.04145s, reader_cost: 0.00067, ips: 772.02014 samples/s, eta: 0:20:02
+[2023/10/17 05:18:08] ppcls INFO: [Train][Epoch 4/60][Iter: 101/509]lr(LinearWarmup): 0.00006401, MultiLabelLoss: 11.64706, loss: 11.64706, batch_cost: 0.04067s, reader_cost: 0.00013, ips: 786.79590 samples/s, eta: 0:19:35
+[2023/10/17 05:18:13] ppcls INFO: [Train][Epoch 4/60][Iter: 202/509]lr(LinearWarmup): 0.00006798, MultiLabelLoss: 11.61645, loss: 11.61645, batch_cost: 0.04075s, reader_cost: 0.00013, ips: 785.35715 samples/s, eta: 0:19:33
+[2023/10/17 05:18:17] ppcls INFO: [Train][Epoch 4/60][Iter: 303/509]lr(LinearWarmup): 0.00007194, MultiLabelLoss: 11.33849, loss: 11.33849, batch_cost: 0.04079s, reader_cost: 0.00013, ips: 784.50532 samples/s, eta: 0:19:31
+[2023/10/17 05:18:21] ppcls INFO: [Train][Epoch 4/60][Iter: 404/509]lr(LinearWarmup): 0.00007591, MultiLabelLoss: 11.17000, loss: 11.17000, batch_cost: 0.04075s, reader_cost: 0.00013, ips: 785.19824 samples/s, eta: 0:19:25
+[2023/10/17 05:18:25] ppcls INFO: [Train][Epoch 4/60][Iter: 505/509]lr(LinearWarmup): 0.00007988, MultiLabelLoss: 11.00997, loss: 11.00997, batch_cost: 0.04067s, reader_cost: 0.00013, ips: 786.73801 samples/s, eta: 0:19:19
+[2023/10/17 05:18:25] ppcls INFO: [Train][Epoch 4/60][Avg]MultiLabelLoss: 11.00810, loss: 11.00810
+[2023/10/17 05:18:25] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:18:25] ppcls INFO: [Train][Epoch 5/60][Iter: 0/509]lr(LinearWarmup): 0.00008004, MultiLabelLoss: 8.08867, loss: 8.08867, batch_cost: 0.04122s, reader_cost: 0.00064, ips: 776.40789 samples/s, eta: 0:19:34
+[2023/10/17 05:18:30] ppcls INFO: [Train][Epoch 5/60][Iter: 101/509]lr(LinearWarmup): 0.00008401, MultiLabelLoss: 9.69970, loss: 9.69970, batch_cost: 0.04024s, reader_cost: 0.00012, ips: 795.20123 samples/s, eta: 0:19:02
+[2023/10/17 05:18:34] ppcls INFO: [Train][Epoch 5/60][Iter: 202/509]lr(LinearWarmup): 0.00008798, MultiLabelLoss: 9.60199, loss: 9.60199, batch_cost: 0.04033s, reader_cost: 0.00013, ips: 793.41555 samples/s, eta: 0:19:01
+[2023/10/17 05:18:38] ppcls INFO: [Train][Epoch 5/60][Iter: 303/509]lr(LinearWarmup): 0.00009194, MultiLabelLoss: 9.51191, loss: 9.51191, batch_cost: 0.04036s, reader_cost: 0.00013, ips: 792.85922 samples/s, eta: 0:18:58
+[2023/10/17 05:18:42] ppcls INFO: [Train][Epoch 5/60][Iter: 404/509]lr(LinearWarmup): 0.00009591, MultiLabelLoss: 9.44979, loss: 9.44979, batch_cost: 0.04037s, reader_cost: 0.00014, ips: 792.71885 samples/s, eta: 0:18:54
+[2023/10/17 05:18:46] ppcls INFO: [Train][Epoch 5/60][Iter: 505/509]lr(LinearWarmup): 0.00009988, MultiLabelLoss: 9.33693, loss: 9.33693, batch_cost: 0.04043s, reader_cost: 0.00013, ips: 791.42401 samples/s, eta: 0:18:52
+[2023/10/17 05:18:46] ppcls INFO: [Train][Epoch 5/60][Avg]MultiLabelLoss: 9.33698, loss: 9.33698
+[2023/10/17 05:18:46] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:18:46] ppcls INFO: [Train][Epoch 6/60][Iter: 0/509]lr(LinearWarmup): 0.00010000, MultiLabelLoss: 7.22494, loss: 7.22494, batch_cost: 0.04087s, reader_cost: 0.00054, ips: 783.02433 samples/s, eta: 0:19:04
+[2023/10/17 05:18:51] ppcls INFO: [Train][Epoch 6/60][Iter: 101/509]lr(LinearWarmup): 0.00010000, MultiLabelLoss: 8.32258, loss: 8.32258, batch_cost: 0.04192s, reader_cost: 0.00013, ips: 763.38141 samples/s, eta: 0:19:29
+[2023/10/17 05:18:55] ppcls INFO: [Train][Epoch 6/60][Iter: 202/509]lr(LinearWarmup): 0.00009999, MultiLabelLoss: 8.24000, loss: 8.24000, batch_cost: 0.04141s, reader_cost: 0.00013, ips: 772.84856 samples/s, eta: 0:19:10
+[2023/10/17 05:18:59] ppcls INFO: [Train][Epoch 6/60][Iter: 303/509]lr(LinearWarmup): 0.00009997, MultiLabelLoss: 8.09198, loss: 8.09198, batch_cost: 0.04143s, reader_cost: 0.00013, ips: 772.33494 samples/s, eta: 0:19:07
+[2023/10/17 05:19:03] ppcls INFO: [Train][Epoch 6/60][Iter: 404/509]lr(LinearWarmup): 0.00009995, MultiLabelLoss: 8.06161, loss: 8.06161, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.14548 samples/s, eta: 0:18:59
+[2023/10/17 05:19:07] ppcls INFO: [Train][Epoch 6/60][Iter: 505/509]lr(LinearWarmup): 0.00009992, MultiLabelLoss: 7.98988, loss: 7.98988, batch_cost: 0.04107s, reader_cost: 0.00013, ips: 779.21693 samples/s, eta: 0:18:48
+[2023/10/17 05:19:07] ppcls INFO: [Train][Epoch 6/60][Avg]MultiLabelLoss: 7.98721, loss: 7.98721
+[2023/10/17 05:19:08] ppcls INFO: [Eval][Epoch 6][Iter: 0/1024], batch_cost: 0.21564s, reader_cost: 0.19651, ips: 148.39313 images/sec
+[2023/10/17 05:19:10] ppcls INFO: [Eval][Epoch 6][Iter: 101/1024], batch_cost: 0.01947s, reader_cost: 0.00990, ips: 1643.93596 images/sec
+[2023/10/17 05:19:12] ppcls INFO: [Eval][Epoch 6][Iter: 202/1024], batch_cost: 0.02028s, reader_cost: 0.01063, ips: 1577.53901 images/sec
+[2023/10/17 05:19:14] ppcls INFO: [Eval][Epoch 6][Iter: 303/1024], batch_cost: 0.02029s, reader_cost: 0.01059, ips: 1576.82547 images/sec
+[2023/10/17 05:19:16] ppcls INFO: [Eval][Epoch 6][Iter: 404/1024], batch_cost: 0.02025s, reader_cost: 0.01056, ips: 1580.34815 images/sec
+[2023/10/17 05:19:18] ppcls INFO: [Eval][Epoch 6][Iter: 505/1024], batch_cost: 0.02032s, reader_cost: 0.01065, ips: 1574.88849 images/sec
+[2023/10/17 05:19:21] ppcls INFO: [Eval][Epoch 6][Iter: 606/1024], batch_cost: 0.02160s, reader_cost: 0.01206, ips: 1481.78767 images/sec
+[2023/10/17 05:19:23] ppcls INFO: [Eval][Epoch 6][Iter: 707/1024], batch_cost: 0.02229s, reader_cost: 0.01281, ips: 1435.52247 images/sec
+[2023/10/17 05:19:26] ppcls INFO: [Eval][Epoch 6][Iter: 808/1024], batch_cost: 0.02266s, reader_cost: 0.01323, ips: 1411.91516 images/sec
+[2023/10/17 05:19:29] ppcls INFO: [Eval][Epoch 6][Iter: 909/1024], batch_cost: 0.02317s, reader_cost: 0.01378, ips: 1380.84299 images/sec
+[2023/10/17 05:19:31] ppcls INFO: [Eval][Epoch 6][Iter: 1010/1024], batch_cost: 0.02353s, reader_cost: 0.01415, ips: 1359.96019 images/sec
+[2023/10/17 05:19:32] ppcls INFO: [Eval][Epoch 6][Avg]evalres: ma: 0.60500 label_f1: 0.26143 label_pos_recall: 0.28858 label_neg_recall: 0.92141 instance_f1: 0.67126 instance_acc: 0.51701 instance_prec: 0.76042 instance_recall: 0.60081
+[2023/10/17 05:19:32] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model
+[2023/10/17 05:19:32] ppcls INFO: [Eval][Epoch 6][best metric: 0.6049964749258653]
+[2023/10/17 05:19:32] ppcls INFO: [Eval][Epoch 6][Iter: 0/1024], batch_cost: 0.20403s, reader_cost: 0.19315, ips: 156.83745 images/sec
+[2023/10/17 05:19:34] ppcls INFO: [Eval][Epoch 6][Iter: 101/1024], batch_cost: 0.02154s, reader_cost: 0.01199, ips: 1485.76566 images/sec
+[2023/10/17 05:19:36] ppcls INFO: [Eval][Epoch 6][Iter: 202/1024], batch_cost: 0.02141s, reader_cost: 0.01167, ips: 1494.70540 images/sec
+[2023/10/17 05:19:39] ppcls INFO: [Eval][Epoch 6][Iter: 303/1024], batch_cost: 0.02117s, reader_cost: 0.01154, ips: 1511.56542 images/sec
+[2023/10/17 05:19:41] ppcls INFO: [Eval][Epoch 6][Iter: 404/1024], batch_cost: 0.02078s, reader_cost: 0.01092, ips: 1539.90938 images/sec
+[2023/10/17 05:19:42] ppcls INFO: [Eval][Epoch 6][Iter: 505/1024], batch_cost: 0.02046s, reader_cost: 0.01052, ips: 1564.08570 images/sec
+[2023/10/17 05:19:45] ppcls INFO: [Eval][Epoch 6][Iter: 606/1024], batch_cost: 0.02174s, reader_cost: 0.01199, ips: 1471.83888 images/sec
+[2023/10/17 05:19:48] ppcls INFO: [Eval][Epoch 6][Iter: 707/1024], batch_cost: 0.02237s, reader_cost: 0.01275, ips: 1430.36760 images/sec
+[2023/10/17 05:19:51] ppcls INFO: [Eval][Epoch 6][Iter: 808/1024], batch_cost: 0.02283s, reader_cost: 0.01327, ips: 1401.54602 images/sec
+[2023/10/17 05:19:53] ppcls INFO: [Eval][Epoch 6][Iter: 909/1024], batch_cost: 0.02340s, reader_cost: 0.01390, ips: 1367.30373 images/sec
+[2023/10/17 05:19:56] ppcls INFO: [Eval][Epoch 6][Iter: 1010/1024], batch_cost: 0.02364s, reader_cost: 0.01417, ips: 1353.77068 images/sec
+[2023/10/17 05:19:56] ppcls INFO: [Eval][Epoch 6][Avg]evalres: ma: 0.52888 label_f1: 0.13161 label_pos_recall: 0.18808 label_neg_recall: 0.86968 instance_f1: 0.36939 instance_acc: 0.22697 instance_prec: 0.40075 instance_recall: 0.34258
+[2023/10/17 05:19:56] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:19:56] ppcls INFO: [Eval][Epoch 6][best metric ema: 0.5288807480113752]
+[2023/10/17 05:19:57] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:19:57] ppcls INFO: [Train][Epoch 7/60][Iter: 0/509]lr(LinearWarmup): 0.00009992, MultiLabelLoss: 6.42333, loss: 6.42333, batch_cost: 0.04160s, reader_cost: 0.00059, ips: 769.30280 samples/s, eta: 0:19:03
+[2023/10/17 05:20:01] ppcls INFO: [Train][Epoch 7/60][Iter: 101/509]lr(LinearWarmup): 0.00009988, MultiLabelLoss: 7.12619, loss: 7.12619, batch_cost: 0.04149s, reader_cost: 0.00013, ips: 771.31786 samples/s, eta: 0:18:56
+[2023/10/17 05:20:05] ppcls INFO: [Train][Epoch 7/60][Iter: 202/509]lr(LinearWarmup): 0.00009984, MultiLabelLoss: 7.05347, loss: 7.05347, batch_cost: 0.04155s, reader_cost: 0.00012, ips: 770.17982 samples/s, eta: 0:18:53
+[2023/10/17 05:20:09] ppcls INFO: [Train][Epoch 7/60][Iter: 303/509]lr(LinearWarmup): 0.00009979, MultiLabelLoss: 6.98546, loss: 6.98546, batch_cost: 0.04138s, reader_cost: 0.00012, ips: 773.35079 samples/s, eta: 0:18:44
+[2023/10/17 05:20:14] ppcls INFO: [Train][Epoch 7/60][Iter: 404/509]lr(LinearWarmup): 0.00009974, MultiLabelLoss: 6.93505, loss: 6.93505, batch_cost: 0.04123s, reader_cost: 0.00013, ips: 776.11650 samples/s, eta: 0:18:36
+[2023/10/17 05:20:18] ppcls INFO: [Train][Epoch 7/60][Iter: 505/509]lr(LinearWarmup): 0.00009968, MultiLabelLoss: 6.90645, loss: 6.90645, batch_cost: 0.04116s, reader_cost: 0.00013, ips: 777.46831 samples/s, eta: 0:18:30
+[2023/10/17 05:20:18] ppcls INFO: [Train][Epoch 7/60][Avg]MultiLabelLoss: 6.90643, loss: 6.90643
+[2023/10/17 05:20:18] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:20:18] ppcls INFO: [Train][Epoch 8/60][Iter: 0/509]lr(LinearWarmup): 0.00009967, MultiLabelLoss: 5.51530, loss: 5.51530, batch_cost: 0.04170s, reader_cost: 0.00059, ips: 767.42305 samples/s, eta: 0:18:44
+[2023/10/17 05:20:22] ppcls INFO: [Train][Epoch 8/60][Iter: 101/509]lr(LinearWarmup): 0.00009961, MultiLabelLoss: 6.16557, loss: 6.16557, batch_cost: 0.04103s, reader_cost: 0.00014, ips: 779.92225 samples/s, eta: 0:18:22
+[2023/10/17 05:20:27] ppcls INFO: [Train][Epoch 8/60][Iter: 202/509]lr(LinearWarmup): 0.00009953, MultiLabelLoss: 6.18394, loss: 6.18394, batch_cost: 0.04113s, reader_cost: 0.00013, ips: 778.08563 samples/s, eta: 0:18:21
+[2023/10/17 05:20:31] ppcls INFO: [Train][Epoch 8/60][Iter: 303/509]lr(LinearWarmup): 0.00009945, MultiLabelLoss: 6.13206, loss: 6.13206, batch_cost: 0.04098s, reader_cost: 0.00013, ips: 780.82760 samples/s, eta: 0:18:13
+[2023/10/17 05:20:35] ppcls INFO: [Train][Epoch 8/60][Iter: 404/509]lr(LinearWarmup): 0.00009936, MultiLabelLoss: 6.08121, loss: 6.08121, batch_cost: 0.04113s, reader_cost: 0.00013, ips: 778.11465 samples/s, eta: 0:18:12
+[2023/10/17 05:20:39] ppcls INFO: [Train][Epoch 8/60][Iter: 505/509]lr(LinearWarmup): 0.00009927, MultiLabelLoss: 6.07392, loss: 6.07392, batch_cost: 0.04108s, reader_cost: 0.00013, ips: 779.03529 samples/s, eta: 0:18:07
+[2023/10/17 05:20:39] ppcls INFO: [Train][Epoch 8/60][Avg]MultiLabelLoss: 6.07302, loss: 6.07302
+[2023/10/17 05:20:39] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:20:40] ppcls INFO: [Train][Epoch 9/60][Iter: 0/509]lr(LinearWarmup): 0.00009927, MultiLabelLoss: 5.97890, loss: 5.97890, batch_cost: 0.04155s, reader_cost: 0.00059, ips: 770.08743 samples/s, eta: 0:18:19
+[2023/10/17 05:20:44] ppcls INFO: [Train][Epoch 9/60][Iter: 101/509]lr(LinearWarmup): 0.00009917, MultiLabelLoss: 5.45211, loss: 5.45211, batch_cost: 0.04165s, reader_cost: 0.00013, ips: 768.38409 samples/s, eta: 0:18:18
+[2023/10/17 05:20:48] ppcls INFO: [Train][Epoch 9/60][Iter: 202/509]lr(LinearWarmup): 0.00009906, MultiLabelLoss: 5.38243, loss: 5.38243, batch_cost: 0.04165s, reader_cost: 0.00013, ips: 768.34142 samples/s, eta: 0:18:13
+[2023/10/17 05:20:52] ppcls INFO: [Train][Epoch 9/60][Iter: 303/509]lr(LinearWarmup): 0.00009895, MultiLabelLoss: 5.35049, loss: 5.35049, batch_cost: 0.04140s, reader_cost: 0.00013, ips: 773.03930 samples/s, eta: 0:18:03
+[2023/10/17 05:20:56] ppcls INFO: [Train][Epoch 9/60][Iter: 404/509]lr(LinearWarmup): 0.00009883, MultiLabelLoss: 5.35301, loss: 5.35301, batch_cost: 0.04121s, reader_cost: 0.00013, ips: 776.49306 samples/s, eta: 0:17:54
+[2023/10/17 05:21:01] ppcls INFO: [Train][Epoch 9/60][Iter: 505/509]lr(LinearWarmup): 0.00009870, MultiLabelLoss: 5.34326, loss: 5.34326, batch_cost: 0.04132s, reader_cost: 0.00013, ips: 774.53281 samples/s, eta: 0:17:52
+[2023/10/17 05:21:01] ppcls INFO: [Train][Epoch 9/60][Avg]MultiLabelLoss: 5.34713, loss: 5.34713
+[2023/10/17 05:21:01] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:21:01] ppcls INFO: [Train][Epoch 10/60][Iter: 0/509]lr(LinearWarmup): 0.00009870, MultiLabelLoss: 3.22766, loss: 3.22766, batch_cost: 0.04187s, reader_cost: 0.00068, ips: 764.20881 samples/s, eta: 0:18:06
+[2023/10/17 05:21:05] ppcls INFO: [Train][Epoch 10/60][Iter: 101/509]lr(LinearWarmup): 0.00009857, MultiLabelLoss: 4.74520, loss: 4.74520, batch_cost: 0.04173s, reader_cost: 0.00012, ips: 766.84149 samples/s, eta: 0:17:59
+[2023/10/17 05:21:10] ppcls INFO: [Train][Epoch 10/60][Iter: 202/509]lr(LinearWarmup): 0.00009843, MultiLabelLoss: 4.78163, loss: 4.78163, batch_cost: 0.04185s, reader_cost: 0.00012, ips: 764.62111 samples/s, eta: 0:17:57
+[2023/10/17 05:21:14] ppcls INFO: [Train][Epoch 10/60][Iter: 303/509]lr(LinearWarmup): 0.00009829, MultiLabelLoss: 4.74384, loss: 4.74384, batch_cost: 0.04147s, reader_cost: 0.00013, ips: 771.66627 samples/s, eta: 0:17:43
+[2023/10/17 05:21:18] ppcls INFO: [Train][Epoch 10/60][Iter: 404/509]lr(LinearWarmup): 0.00009814, MultiLabelLoss: 4.73861, loss: 4.73861, batch_cost: 0.04157s, reader_cost: 0.00013, ips: 769.84253 samples/s, eta: 0:17:42
+[2023/10/17 05:21:22] ppcls INFO: [Train][Epoch 10/60][Iter: 505/509]lr(LinearWarmup): 0.00009798, MultiLabelLoss: 4.70864, loss: 4.70864, batch_cost: 0.04156s, reader_cost: 0.00013, ips: 770.05124 samples/s, eta: 0:17:37
+[2023/10/17 05:21:22] ppcls INFO: [Train][Epoch 10/60][Avg]MultiLabelLoss: 4.70710, loss: 4.70710
+[2023/10/17 05:21:23] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:21:23] ppcls INFO: [Train][Epoch 11/60][Iter: 0/509]lr(LinearWarmup): 0.00009797, MultiLabelLoss: 4.47039, loss: 4.47039, batch_cost: 0.04211s, reader_cost: 0.00066, ips: 759.99211 samples/s, eta: 0:17:51
+[2023/10/17 05:21:27] ppcls INFO: [Train][Epoch 11/60][Iter: 101/509]lr(LinearWarmup): 0.00009781, MultiLabelLoss: 4.08912, loss: 4.08912, batch_cost: 0.04132s, reader_cost: 0.00012, ips: 774.37239 samples/s, eta: 0:17:27
+[2023/10/17 05:21:31] ppcls INFO: [Train][Epoch 11/60][Iter: 202/509]lr(LinearWarmup): 0.00009764, MultiLabelLoss: 4.11169, loss: 4.11169, batch_cost: 0.04121s, reader_cost: 0.00013, ips: 776.58135 samples/s, eta: 0:17:20
+[2023/10/17 05:21:35] ppcls INFO: [Train][Epoch 11/60][Iter: 303/509]lr(LinearWarmup): 0.00009747, MultiLabelLoss: 4.12248, loss: 4.12248, batch_cost: 0.04111s, reader_cost: 0.00013, ips: 778.40638 samples/s, eta: 0:17:13
+[2023/10/17 05:21:40] ppcls INFO: [Train][Epoch 11/60][Iter: 404/509]lr(LinearWarmup): 0.00009729, MultiLabelLoss: 4.14150, loss: 4.14150, batch_cost: 0.04113s, reader_cost: 0.00013, ips: 778.07110 samples/s, eta: 0:17:10
+[2023/10/17 05:21:44] ppcls INFO: [Train][Epoch 11/60][Iter: 505/509]lr(LinearWarmup): 0.00009710, MultiLabelLoss: 4.15417, loss: 4.15417, batch_cost: 0.04109s, reader_cost: 0.00013, ips: 778.81323 samples/s, eta: 0:17:04
+[2023/10/17 05:21:44] ppcls INFO: [Train][Epoch 11/60][Avg]MultiLabelLoss: 4.15517, loss: 4.15517
+[2023/10/17 05:21:44] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:21:44] ppcls INFO: [Train][Epoch 12/60][Iter: 0/509]lr(LinearWarmup): 0.00009709, MultiLabelLoss: 2.63879, loss: 2.63879, batch_cost: 0.04164s, reader_cost: 0.00061, ips: 768.50557 samples/s, eta: 0:17:18
+[2023/10/17 05:21:48] ppcls INFO: [Train][Epoch 12/60][Iter: 101/509]lr(LinearWarmup): 0.00009690, MultiLabelLoss: 3.74688, loss: 3.74688, batch_cost: 0.04065s, reader_cost: 0.00013, ips: 787.14031 samples/s, eta: 0:16:49
+[2023/10/17 05:21:53] ppcls INFO: [Train][Epoch 12/60][Iter: 202/509]lr(LinearWarmup): 0.00009670, MultiLabelLoss: 3.69967, loss: 3.69967, batch_cost: 0.04128s, reader_cost: 0.00014, ips: 775.15638 samples/s, eta: 0:17:01
+[2023/10/17 05:21:57] ppcls INFO: [Train][Epoch 12/60][Iter: 303/509]lr(LinearWarmup): 0.00009649, MultiLabelLoss: 3.67817, loss: 3.67817, batch_cost: 0.04118s, reader_cost: 0.00014, ips: 777.01500 samples/s, eta: 0:16:54
+[2023/10/17 05:22:01] ppcls INFO: [Train][Epoch 12/60][Iter: 404/509]lr(LinearWarmup): 0.00009628, MultiLabelLoss: 3.68090, loss: 3.68090, batch_cost: 0.04117s, reader_cost: 0.00013, ips: 777.35307 samples/s, eta: 0:16:50
+[2023/10/17 05:22:05] ppcls INFO: [Train][Epoch 12/60][Iter: 505/509]lr(LinearWarmup): 0.00009606, MultiLabelLoss: 3.69751, loss: 3.69751, batch_cost: 0.04118s, reader_cost: 0.00013, ips: 777.04556 samples/s, eta: 0:16:46
+[2023/10/17 05:22:05] ppcls INFO: [Train][Epoch 12/60][Avg]MultiLabelLoss: 3.70200, loss: 3.70200
+[2023/10/17 05:22:06] ppcls INFO: [Eval][Epoch 12][Iter: 0/1024], batch_cost: 0.23118s, reader_cost: 0.21582, ips: 138.41802 images/sec
+[2023/10/17 05:22:08] ppcls INFO: [Eval][Epoch 12][Iter: 101/1024], batch_cost: 0.01999s, reader_cost: 0.01053, ips: 1600.51097 images/sec
+[2023/10/17 05:22:10] ppcls INFO: [Eval][Epoch 12][Iter: 202/1024], batch_cost: 0.01971s, reader_cost: 0.00989, ips: 1623.40269 images/sec
+[2023/10/17 05:22:12] ppcls INFO: [Eval][Epoch 12][Iter: 303/1024], batch_cost: 0.02049s, reader_cost: 0.01104, ips: 1561.79605 images/sec
+[2023/10/17 05:22:14] ppcls INFO: [Eval][Epoch 12][Iter: 404/1024], batch_cost: 0.02040s, reader_cost: 0.01090, ips: 1568.81546 images/sec
+[2023/10/17 05:22:16] ppcls INFO: [Eval][Epoch 12][Iter: 505/1024], batch_cost: 0.02019s, reader_cost: 0.01060, ips: 1584.97987 images/sec
+[2023/10/17 05:22:19] ppcls INFO: [Eval][Epoch 12][Iter: 606/1024], batch_cost: 0.02149s, reader_cost: 0.01197, ips: 1488.76743 images/sec
+[2023/10/17 05:22:21] ppcls INFO: [Eval][Epoch 12][Iter: 707/1024], batch_cost: 0.02234s, reader_cost: 0.01285, ips: 1432.44949 images/sec
+[2023/10/17 05:22:24] ppcls INFO: [Eval][Epoch 12][Iter: 808/1024], batch_cost: 0.02292s, reader_cost: 0.01344, ips: 1396.01462 images/sec
+[2023/10/17 05:22:27] ppcls INFO: [Eval][Epoch 12][Iter: 909/1024], batch_cost: 0.02344s, reader_cost: 0.01402, ips: 1365.34527 images/sec
+[2023/10/17 05:22:30] ppcls INFO: [Eval][Epoch 12][Iter: 1010/1024], batch_cost: 0.02379s, reader_cost: 0.01438, ips: 1345.23287 images/sec
+[2023/10/17 05:22:30] ppcls INFO: [Eval][Epoch 12][Avg]evalres: ma: 0.60636 label_f1: 0.26304 label_pos_recall: 0.30642 label_neg_recall: 0.90629 instance_f1: 0.67885 instance_acc: 0.52403 instance_prec: 0.72190 instance_recall: 0.64065
+[2023/10/17 05:22:30] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model
+[2023/10/17 05:22:30] ppcls INFO: [Eval][Epoch 12][best metric: 0.60635544485138]
+[2023/10/17 05:22:30] ppcls INFO: [Eval][Epoch 12][Iter: 0/1024], batch_cost: 0.23850s, reader_cost: 0.22069, ips: 134.17278 images/sec
+[2023/10/17 05:22:32] ppcls INFO: [Eval][Epoch 12][Iter: 101/1024], batch_cost: 0.01847s, reader_cost: 0.00800, ips: 1732.11192 images/sec
+[2023/10/17 05:22:34] ppcls INFO: [Eval][Epoch 12][Iter: 202/1024], batch_cost: 0.01915s, reader_cost: 0.00893, ips: 1671.18152 images/sec
+[2023/10/17 05:22:36] ppcls INFO: [Eval][Epoch 12][Iter: 303/1024], batch_cost: 0.01947s, reader_cost: 0.00937, ips: 1643.25057 images/sec
+[2023/10/17 05:22:38] ppcls INFO: [Eval][Epoch 12][Iter: 404/1024], batch_cost: 0.01984s, reader_cost: 0.00991, ips: 1613.12754 images/sec
+[2023/10/17 05:22:40] ppcls INFO: [Eval][Epoch 12][Iter: 505/1024], batch_cost: 0.01973s, reader_cost: 0.00986, ips: 1622.25787 images/sec
+[2023/10/17 05:22:43] ppcls INFO: [Eval][Epoch 12][Iter: 606/1024], batch_cost: 0.02104s, reader_cost: 0.01131, ips: 1521.15859 images/sec
+[2023/10/17 05:22:46] ppcls INFO: [Eval][Epoch 12][Iter: 707/1024], batch_cost: 0.02199s, reader_cost: 0.01238, ips: 1455.09607 images/sec
+[2023/10/17 05:22:48] ppcls INFO: [Eval][Epoch 12][Iter: 808/1024], batch_cost: 0.02225s, reader_cost: 0.01270, ips: 1438.36322 images/sec
+[2023/10/17 05:22:51] ppcls INFO: [Eval][Epoch 12][Iter: 909/1024], batch_cost: 0.02290s, reader_cost: 0.01343, ips: 1397.19330 images/sec
+[2023/10/17 05:22:54] ppcls INFO: [Eval][Epoch 12][Iter: 1010/1024], batch_cost: 0.02331s, reader_cost: 0.01392, ips: 1372.92919 images/sec
+[2023/10/17 05:22:54] ppcls INFO: [Eval][Epoch 12][Avg]evalres: ma: 0.55298 label_f1: 0.18206 label_pos_recall: 0.20044 label_neg_recall: 0.90553 instance_f1: 0.59038 instance_acc: 0.42370 instance_prec: 0.68644 instance_recall: 0.51790
+[2023/10/17 05:22:54] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:22:54] ppcls INFO: [Eval][Epoch 12][best metric ema: 0.5529847857802884]
+[2023/10/17 05:22:55] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:22:55] ppcls INFO: [Train][Epoch 13/60][Iter: 0/509]lr(LinearWarmup): 0.00009605, MultiLabelLoss: 3.60520, loss: 3.60520, batch_cost: 0.04164s, reader_cost: 0.00057, ips: 768.44536 samples/s, eta: 0:16:57
+[2023/10/17 05:22:59] ppcls INFO: [Train][Epoch 13/60][Iter: 101/509]lr(LinearWarmup): 0.00009583, MultiLabelLoss: 3.36263, loss: 3.36263, batch_cost: 0.04171s, reader_cost: 0.00013, ips: 767.25011 samples/s, eta: 0:16:54
+[2023/10/17 05:23:03] ppcls INFO: [Train][Epoch 13/60][Iter: 202/509]lr(LinearWarmup): 0.00009560, MultiLabelLoss: 3.32510, loss: 3.32510, batch_cost: 0.04132s, reader_cost: 0.00013, ips: 774.49548 samples/s, eta: 0:16:41
+[2023/10/17 05:23:08] ppcls INFO: [Train][Epoch 13/60][Iter: 303/509]lr(LinearWarmup): 0.00009537, MultiLabelLoss: 3.34141, loss: 3.34141, batch_cost: 0.04147s, reader_cost: 0.00013, ips: 771.60772 samples/s, eta: 0:16:40
+[2023/10/17 05:23:12] ppcls INFO: [Train][Epoch 13/60][Iter: 404/509]lr(LinearWarmup): 0.00009512, MultiLabelLoss: 3.33035, loss: 3.33035, batch_cost: 0.04150s, reader_cost: 0.00013, ips: 771.15626 samples/s, eta: 0:16:37
+[2023/10/17 05:23:16] ppcls INFO: [Train][Epoch 13/60][Iter: 505/509]lr(LinearWarmup): 0.00009488, MultiLabelLoss: 3.34400, loss: 3.34400, batch_cost: 0.04137s, reader_cost: 0.00013, ips: 773.50503 samples/s, eta: 0:16:29
+[2023/10/17 05:23:16] ppcls INFO: [Train][Epoch 13/60][Avg]MultiLabelLoss: 3.34624, loss: 3.34624
+[2023/10/17 05:23:16] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:23:16] ppcls INFO: [Train][Epoch 14/60][Iter: 0/509]lr(LinearWarmup): 0.00009487, MultiLabelLoss: 3.09167, loss: 3.09167, batch_cost: 0.04186s, reader_cost: 0.00060, ips: 764.51152 samples/s, eta: 0:16:41
+[2023/10/17 05:23:21] ppcls INFO: [Train][Epoch 14/60][Iter: 101/509]lr(LinearWarmup): 0.00009461, MultiLabelLoss: 2.96198, loss: 2.96198, batch_cost: 0.04117s, reader_cost: 0.00013, ips: 777.21545 samples/s, eta: 0:16:20
+[2023/10/17 05:23:25] ppcls INFO: [Train][Epoch 14/60][Iter: 202/509]lr(LinearWarmup): 0.00009436, MultiLabelLoss: 2.93013, loss: 2.93013, batch_cost: 0.04084s, reader_cost: 0.00013, ips: 783.54310 samples/s, eta: 0:16:08
+[2023/10/17 05:23:29] ppcls INFO: [Train][Epoch 14/60][Iter: 303/509]lr(LinearWarmup): 0.00009409, MultiLabelLoss: 2.94444, loss: 2.94444, batch_cost: 0.04078s, reader_cost: 0.00013, ips: 784.75071 samples/s, eta: 0:16:03
+[2023/10/17 05:23:33] ppcls INFO: [Train][Epoch 14/60][Iter: 404/509]lr(LinearWarmup): 0.00009382, MultiLabelLoss: 2.94787, loss: 2.94787, batch_cost: 0.04099s, reader_cost: 0.00013, ips: 780.64477 samples/s, eta: 0:16:04
+[2023/10/17 05:23:37] ppcls INFO: [Train][Epoch 14/60][Iter: 505/509]lr(LinearWarmup): 0.00009355, MultiLabelLoss: 2.97765, loss: 2.97765, batch_cost: 0.04107s, reader_cost: 0.00012, ips: 779.15062 samples/s, eta: 0:16:01
+[2023/10/17 05:23:37] ppcls INFO: [Train][Epoch 14/60][Avg]MultiLabelLoss: 2.98258, loss: 2.98258
+[2023/10/17 05:23:38] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:23:38] ppcls INFO: [Train][Epoch 15/60][Iter: 0/509]lr(LinearWarmup): 0.00009353, MultiLabelLoss: 2.75672, loss: 2.75672, batch_cost: 0.04164s, reader_cost: 0.00062, ips: 768.48533 samples/s, eta: 0:16:14
+[2023/10/17 05:23:42] ppcls INFO: [Train][Epoch 15/60][Iter: 101/509]lr(LinearWarmup): 0.00009325, MultiLabelLoss: 2.65018, loss: 2.65018, batch_cost: 0.04098s, reader_cost: 0.00013, ips: 780.93860 samples/s, eta: 0:15:55
+[2023/10/17 05:23:46] ppcls INFO: [Train][Epoch 15/60][Iter: 202/509]lr(LinearWarmup): 0.00009297, MultiLabelLoss: 2.67164, loss: 2.67164, batch_cost: 0.04134s, reader_cost: 0.00013, ips: 774.05716 samples/s, eta: 0:15:59
+[2023/10/17 05:23:50] ppcls INFO: [Train][Epoch 15/60][Iter: 303/509]lr(LinearWarmup): 0.00009267, MultiLabelLoss: 2.65076, loss: 2.65076, batch_cost: 0.04134s, reader_cost: 0.00012, ips: 774.05300 samples/s, eta: 0:15:55
+[2023/10/17 05:23:55] ppcls INFO: [Train][Epoch 15/60][Iter: 404/509]lr(LinearWarmup): 0.00009238, MultiLabelLoss: 2.65044, loss: 2.65044, batch_cost: 0.04118s, reader_cost: 0.00013, ips: 776.98405 samples/s, eta: 0:15:47
+[2023/10/17 05:23:59] ppcls INFO: [Train][Epoch 15/60][Iter: 505/509]lr(LinearWarmup): 0.00009207, MultiLabelLoss: 2.66786, loss: 2.66786, batch_cost: 0.04107s, reader_cost: 0.00013, ips: 779.23856 samples/s, eta: 0:15:40
+[2023/10/17 05:23:59] ppcls INFO: [Train][Epoch 15/60][Avg]MultiLabelLoss: 2.66675, loss: 2.66675
+[2023/10/17 05:23:59] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:23:59] ppcls INFO: [Train][Epoch 16/60][Iter: 0/509]lr(LinearWarmup): 0.00009206, MultiLabelLoss: 1.53588, loss: 1.53588, batch_cost: 0.04159s, reader_cost: 0.00064, ips: 769.41204 samples/s, eta: 0:15:52
+[2023/10/17 05:24:04] ppcls INFO: [Train][Epoch 16/60][Iter: 101/509]lr(LinearWarmup): 0.00009175, MultiLabelLoss: 2.26898, loss: 2.26898, batch_cost: 0.04152s, reader_cost: 0.00012, ips: 770.78348 samples/s, eta: 0:15:46
+[2023/10/17 05:24:08] ppcls INFO: [Train][Epoch 16/60][Iter: 202/509]lr(LinearWarmup): 0.00009144, MultiLabelLoss: 2.27385, loss: 2.27385, batch_cost: 0.04140s, reader_cost: 0.00013, ips: 773.03693 samples/s, eta: 0:15:39
+[2023/10/17 05:24:12] ppcls INFO: [Train][Epoch 16/60][Iter: 303/509]lr(LinearWarmup): 0.00009112, MultiLabelLoss: 2.30034, loss: 2.30034, batch_cost: 0.04123s, reader_cost: 0.00013, ips: 776.16926 samples/s, eta: 0:15:31
+[2023/10/17 05:24:16] ppcls INFO: [Train][Epoch 16/60][Iter: 404/509]lr(LinearWarmup): 0.00009079, MultiLabelLoss: 2.33373, loss: 2.33373, batch_cost: 0.04124s, reader_cost: 0.00013, ips: 775.89908 samples/s, eta: 0:15:27
+[2023/10/17 05:24:20] ppcls INFO: [Train][Epoch 16/60][Iter: 505/509]lr(LinearWarmup): 0.00009046, MultiLabelLoss: 2.34067, loss: 2.34067, batch_cost: 0.04127s, reader_cost: 0.00013, ips: 775.46739 samples/s, eta: 0:15:24
+[2023/10/17 05:24:20] ppcls INFO: [Train][Epoch 16/60][Avg]MultiLabelLoss: 2.34051, loss: 2.34051
+[2023/10/17 05:24:21] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:24:21] ppcls INFO: [Train][Epoch 17/60][Iter: 0/509]lr(LinearWarmup): 0.00009045, MultiLabelLoss: 1.50094, loss: 1.50094, batch_cost: 0.04176s, reader_cost: 0.00060, ips: 766.31306 samples/s, eta: 0:15:35
+[2023/10/17 05:24:25] ppcls INFO: [Train][Epoch 17/60][Iter: 101/509]lr(LinearWarmup): 0.00009011, MultiLabelLoss: 2.11050, loss: 2.11050, batch_cost: 0.04143s, reader_cost: 0.00013, ips: 772.30026 samples/s, eta: 0:15:23
+[2023/10/17 05:24:29] ppcls INFO: [Train][Epoch 17/60][Iter: 202/509]lr(LinearWarmup): 0.00008977, MultiLabelLoss: 2.14822, loss: 2.14822, batch_cost: 0.04194s, reader_cost: 0.00013, ips: 763.08525 samples/s, eta: 0:15:30
+[2023/10/17 05:24:33] ppcls INFO: [Train][Epoch 17/60][Iter: 303/509]lr(LinearWarmup): 0.00008942, MultiLabelLoss: 2.15060, loss: 2.15060, batch_cost: 0.04146s, reader_cost: 0.00013, ips: 771.88391 samples/s, eta: 0:15:15
+[2023/10/17 05:24:38] ppcls INFO: [Train][Epoch 17/60][Iter: 404/509]lr(LinearWarmup): 0.00008907, MultiLabelLoss: 2.15352, loss: 2.15352, batch_cost: 0.04124s, reader_cost: 0.00013, ips: 775.85356 samples/s, eta: 0:15:07
+[2023/10/17 05:24:42] ppcls INFO: [Train][Epoch 17/60][Iter: 505/509]lr(LinearWarmup): 0.00008872, MultiLabelLoss: 2.16530, loss: 2.16530, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.27980 samples/s, eta: 0:15:03
+[2023/10/17 05:24:42] ppcls INFO: [Train][Epoch 17/60][Avg]MultiLabelLoss: 2.16328, loss: 2.16328
+[2023/10/17 05:24:42] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:24:42] ppcls INFO: [Train][Epoch 18/60][Iter: 0/509]lr(LinearWarmup): 0.00008870, MultiLabelLoss: 1.75117, loss: 1.75117, batch_cost: 0.04183s, reader_cost: 0.00068, ips: 764.94672 samples/s, eta: 0:15:15
+[2023/10/17 05:24:47] ppcls INFO: [Train][Epoch 18/60][Iter: 101/509]lr(LinearWarmup): 0.00008834, MultiLabelLoss: 1.87453, loss: 1.87453, batch_cost: 0.04055s, reader_cost: 0.00013, ips: 789.10919 samples/s, eta: 0:14:43
+[2023/10/17 05:24:51] ppcls INFO: [Train][Epoch 18/60][Iter: 202/509]lr(LinearWarmup): 0.00008798, MultiLabelLoss: 1.86648, loss: 1.86648, batch_cost: 0.04093s, reader_cost: 0.00013, ips: 781.89676 samples/s, eta: 0:14:47
+[2023/10/17 05:24:55] ppcls INFO: [Train][Epoch 18/60][Iter: 303/509]lr(LinearWarmup): 0.00008761, MultiLabelLoss: 1.91175, loss: 1.91175, batch_cost: 0.04063s, reader_cost: 0.00013, ips: 787.56107 samples/s, eta: 0:14:36
+[2023/10/17 05:24:59] ppcls INFO: [Train][Epoch 18/60][Iter: 404/509]lr(LinearWarmup): 0.00008723, MultiLabelLoss: 1.92657, loss: 1.92657, batch_cost: 0.04072s, reader_cost: 0.00013, ips: 785.94736 samples/s, eta: 0:14:34
+[2023/10/17 05:25:03] ppcls INFO: [Train][Epoch 18/60][Iter: 505/509]lr(LinearWarmup): 0.00008685, MultiLabelLoss: 1.93701, loss: 1.93701, batch_cost: 0.04085s, reader_cost: 0.00013, ips: 783.35621 samples/s, eta: 0:14:33
+[2023/10/17 05:25:03] ppcls INFO: [Train][Epoch 18/60][Avg]MultiLabelLoss: 1.93935, loss: 1.93935
+[2023/10/17 05:25:03] ppcls INFO: [Eval][Epoch 18][Iter: 0/1024], batch_cost: 0.20737s, reader_cost: 0.19207, ips: 154.31458 images/sec
+[2023/10/17 05:25:05] ppcls INFO: [Eval][Epoch 18][Iter: 101/1024], batch_cost: 0.01959s, reader_cost: 0.01005, ips: 1633.59537 images/sec
+[2023/10/17 05:25:07] ppcls INFO: [Eval][Epoch 18][Iter: 202/1024], batch_cost: 0.01943s, reader_cost: 0.00946, ips: 1646.63900 images/sec
+[2023/10/17 05:25:09] ppcls INFO: [Eval][Epoch 18][Iter: 303/1024], batch_cost: 0.01978s, reader_cost: 0.00995, ips: 1618.05442 images/sec
+[2023/10/17 05:25:12] ppcls INFO: [Eval][Epoch 18][Iter: 404/1024], batch_cost: 0.02017s, reader_cost: 0.01047, ips: 1586.58105 images/sec
+[2023/10/17 05:25:14] ppcls INFO: [Eval][Epoch 18][Iter: 505/1024], batch_cost: 0.01998s, reader_cost: 0.01030, ips: 1601.56365 images/sec
+[2023/10/17 05:25:17] ppcls INFO: [Eval][Epoch 18][Iter: 606/1024], batch_cost: 0.02153s, reader_cost: 0.01198, ips: 1486.31442 images/sec
+[2023/10/17 05:25:19] ppcls INFO: [Eval][Epoch 18][Iter: 707/1024], batch_cost: 0.02244s, reader_cost: 0.01300, ips: 1425.97344 images/sec
+[2023/10/17 05:25:22] ppcls INFO: [Eval][Epoch 18][Iter: 808/1024], batch_cost: 0.02288s, reader_cost: 0.01349, ips: 1398.71615 images/sec
+[2023/10/17 05:25:25] ppcls INFO: [Eval][Epoch 18][Iter: 909/1024], batch_cost: 0.02342s, reader_cost: 0.01412, ips: 1366.54799 images/sec
+[2023/10/17 05:25:27] ppcls INFO: [Eval][Epoch 18][Iter: 1010/1024], batch_cost: 0.02377s, reader_cost: 0.01451, ips: 1346.29256 images/sec
+[2023/10/17 05:25:28] ppcls INFO: [Eval][Epoch 18][Avg]evalres: ma: 0.60863 label_f1: 0.26984 label_pos_recall: 0.31515 label_neg_recall: 0.90212 instance_f1: 0.67340 instance_acc: 0.51758 instance_prec: 0.70546 instance_recall: 0.64413
+[2023/10/17 05:25:28] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model
+[2023/10/17 05:25:28] ppcls INFO: [Eval][Epoch 18][best metric: 0.6086306326821938]
+[2023/10/17 05:25:28] ppcls INFO: [Eval][Epoch 18][Iter: 0/1024], batch_cost: 0.25434s, reader_cost: 0.23881, ips: 125.81387 images/sec
+[2023/10/17 05:25:30] ppcls INFO: [Eval][Epoch 18][Iter: 101/1024], batch_cost: 0.02012s, reader_cost: 0.01050, ips: 1590.18674 images/sec
+[2023/10/17 05:25:32] ppcls INFO: [Eval][Epoch 18][Iter: 202/1024], batch_cost: 0.02028s, reader_cost: 0.01099, ips: 1577.76716 images/sec
+[2023/10/17 05:25:34] ppcls INFO: [Eval][Epoch 18][Iter: 303/1024], batch_cost: 0.01994s, reader_cost: 0.01040, ips: 1604.44912 images/sec
+[2023/10/17 05:25:36] ppcls INFO: [Eval][Epoch 18][Iter: 404/1024], batch_cost: 0.02003s, reader_cost: 0.01037, ips: 1597.28293 images/sec
+[2023/10/17 05:25:38] ppcls INFO: [Eval][Epoch 18][Iter: 505/1024], batch_cost: 0.01979s, reader_cost: 0.01005, ips: 1616.62701 images/sec
+[2023/10/17 05:25:41] ppcls INFO: [Eval][Epoch 18][Iter: 606/1024], batch_cost: 0.02101s, reader_cost: 0.01143, ips: 1523.35621 images/sec
+[2023/10/17 05:25:44] ppcls INFO: [Eval][Epoch 18][Iter: 707/1024], batch_cost: 0.02202s, reader_cost: 0.01256, ips: 1453.40637 images/sec
+[2023/10/17 05:25:46] ppcls INFO: [Eval][Epoch 18][Iter: 808/1024], batch_cost: 0.02252s, reader_cost: 0.01308, ips: 1421.23049 images/sec
+[2023/10/17 05:25:49] ppcls INFO: [Eval][Epoch 18][Iter: 909/1024], batch_cost: 0.02299s, reader_cost: 0.01361, ips: 1391.93515 images/sec
+[2023/10/17 05:25:52] ppcls INFO: [Eval][Epoch 18][Iter: 1010/1024], batch_cost: 0.02325s, reader_cost: 0.01393, ips: 1376.41608 images/sec
+[2023/10/17 05:25:52] ppcls INFO: [Eval][Epoch 18][Avg]evalres: ma: 0.57650 label_f1: 0.23697 label_pos_recall: 0.24799 label_neg_recall: 0.90501 instance_f1: 0.66294 instance_acc: 0.50422 instance_prec: 0.73032 instance_recall: 0.60695
+[2023/10/17 05:25:52] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:25:52] ppcls INFO: [Eval][Epoch 18][best metric ema: 0.5765046483533776]
+[2023/10/17 05:25:53] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:25:53] ppcls INFO: [Train][Epoch 19/60][Iter: 0/509]lr(LinearWarmup): 0.00008683, MultiLabelLoss: 2.70247, loss: 2.70247, batch_cost: 0.04143s, reader_cost: 0.00064, ips: 772.41558 samples/s, eta: 0:14:45
+[2023/10/17 05:25:57] ppcls INFO: [Train][Epoch 19/60][Iter: 101/509]lr(LinearWarmup): 0.00008645, MultiLabelLoss: 1.72017, loss: 1.72017, batch_cost: 0.04182s, reader_cost: 0.00013, ips: 765.09927 samples/s, eta: 0:14:49
+[2023/10/17 05:26:01] ppcls INFO: [Train][Epoch 19/60][Iter: 202/509]lr(LinearWarmup): 0.00008606, MultiLabelLoss: 1.72649, loss: 1.72649, batch_cost: 0.04187s, reader_cost: 0.00012, ips: 764.23158 samples/s, eta: 0:14:46
+[2023/10/17 05:26:06] ppcls INFO: [Train][Epoch 19/60][Iter: 303/509]lr(LinearWarmup): 0.00008566, MultiLabelLoss: 1.74355, loss: 1.74355, batch_cost: 0.04175s, reader_cost: 0.00013, ips: 766.38916 samples/s, eta: 0:14:39
+[2023/10/17 05:26:10] ppcls INFO: [Train][Epoch 19/60][Iter: 404/509]lr(LinearWarmup): 0.00008526, MultiLabelLoss: 1.75721, loss: 1.75721, batch_cost: 0.04144s, reader_cost: 0.00013, ips: 772.15484 samples/s, eta: 0:14:29
+[2023/10/17 05:26:14] ppcls INFO: [Train][Epoch 19/60][Iter: 505/509]lr(LinearWarmup): 0.00008486, MultiLabelLoss: 1.75450, loss: 1.75450, batch_cost: 0.04130s, reader_cost: 0.00013, ips: 774.87897 samples/s, eta: 0:14:21
+[2023/10/17 05:26:14] ppcls INFO: [Train][Epoch 19/60][Avg]MultiLabelLoss: 1.75591, loss: 1.75591
+[2023/10/17 05:26:14] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:26:14] ppcls INFO: [Train][Epoch 20/60][Iter: 0/509]lr(LinearWarmup): 0.00008484, MultiLabelLoss: 0.92398, loss: 0.92398, batch_cost: 0.04183s, reader_cost: 0.00060, ips: 765.06156 samples/s, eta: 0:14:32
+[2023/10/17 05:26:19] ppcls INFO: [Train][Epoch 20/60][Iter: 101/509]lr(LinearWarmup): 0.00008443, MultiLabelLoss: 1.56099, loss: 1.56099, batch_cost: 0.04146s, reader_cost: 0.00013, ips: 771.74554 samples/s, eta: 0:14:21
+[2023/10/17 05:26:23] ppcls INFO: [Train][Epoch 20/60][Iter: 202/509]lr(LinearWarmup): 0.00008402, MultiLabelLoss: 1.58485, loss: 1.58485, batch_cost: 0.04139s, reader_cost: 0.00013, ips: 773.10707 samples/s, eta: 0:14:15
+[2023/10/17 05:26:27] ppcls INFO: [Train][Epoch 20/60][Iter: 303/509]lr(LinearWarmup): 0.00008360, MultiLabelLoss: 1.56514, loss: 1.56514, batch_cost: 0.04142s, reader_cost: 0.00013, ips: 772.62755 samples/s, eta: 0:14:11
+[2023/10/17 05:26:31] ppcls INFO: [Train][Epoch 20/60][Iter: 404/509]lr(LinearWarmup): 0.00008318, MultiLabelLoss: 1.59514, loss: 1.59514, batch_cost: 0.04153s, reader_cost: 0.00013, ips: 770.57318 samples/s, eta: 0:14:09
+[2023/10/17 05:26:35] ppcls INFO: [Train][Epoch 20/60][Iter: 505/509]lr(LinearWarmup): 0.00008276, MultiLabelLoss: 1.59125, loss: 1.59125, batch_cost: 0.04143s, reader_cost: 0.00013, ips: 772.44074 samples/s, eta: 0:14:03
+[2023/10/17 05:26:36] ppcls INFO: [Train][Epoch 20/60][Avg]MultiLabelLoss: 1.59092, loss: 1.59092
+[2023/10/17 05:26:36] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:26:36] ppcls INFO: [Train][Epoch 21/60][Iter: 0/509]lr(LinearWarmup): 0.00008274, MultiLabelLoss: 1.57122, loss: 1.57122, batch_cost: 0.04200s, reader_cost: 0.00065, ips: 761.86335 samples/s, eta: 0:14:15
+[2023/10/17 05:26:40] ppcls INFO: [Train][Epoch 21/60][Iter: 101/509]lr(LinearWarmup): 0.00008231, MultiLabelLoss: 1.38802, loss: 1.38802, batch_cost: 0.04031s, reader_cost: 0.00013, ips: 793.84542 samples/s, eta: 0:13:36
+[2023/10/17 05:26:44] ppcls INFO: [Train][Epoch 21/60][Iter: 202/509]lr(LinearWarmup): 0.00008187, MultiLabelLoss: 1.40556, loss: 1.40556, batch_cost: 0.04050s, reader_cost: 0.00013, ips: 790.15484 samples/s, eta: 0:13:36
+[2023/10/17 05:26:48] ppcls INFO: [Train][Epoch 21/60][Iter: 303/509]lr(LinearWarmup): 0.00008144, MultiLabelLoss: 1.41548, loss: 1.41548, batch_cost: 0.04045s, reader_cost: 0.00013, ips: 791.12808 samples/s, eta: 0:13:31
+[2023/10/17 05:26:52] ppcls INFO: [Train][Epoch 21/60][Iter: 404/509]lr(LinearWarmup): 0.00008099, MultiLabelLoss: 1.42395, loss: 1.42395, batch_cost: 0.04046s, reader_cost: 0.00013, ips: 790.84546 samples/s, eta: 0:13:27
+[2023/10/17 05:26:57] ppcls INFO: [Train][Epoch 21/60][Iter: 505/509]lr(LinearWarmup): 0.00008055, MultiLabelLoss: 1.43313, loss: 1.43313, batch_cost: 0.04059s, reader_cost: 0.00013, ips: 788.29240 samples/s, eta: 0:13:25
+[2023/10/17 05:26:57] ppcls INFO: [Train][Epoch 21/60][Avg]MultiLabelLoss: 1.43398, loss: 1.43398
+[2023/10/17 05:26:57] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:26:57] ppcls INFO: [Train][Epoch 22/60][Iter: 0/509]lr(LinearWarmup): 0.00008053, MultiLabelLoss: 1.32028, loss: 1.32028, batch_cost: 0.04117s, reader_cost: 0.00070, ips: 777.23312 samples/s, eta: 0:13:37
+[2023/10/17 05:27:01] ppcls INFO: [Train][Epoch 22/60][Iter: 101/509]lr(LinearWarmup): 0.00008008, MultiLabelLoss: 1.26770, loss: 1.26770, batch_cost: 0.04109s, reader_cost: 0.00012, ips: 778.72944 samples/s, eta: 0:13:31
+[2023/10/17 05:27:06] ppcls INFO: [Train][Epoch 22/60][Iter: 202/509]lr(LinearWarmup): 0.00007962, MultiLabelLoss: 1.25974, loss: 1.25974, batch_cost: 0.04072s, reader_cost: 0.00013, ips: 785.83976 samples/s, eta: 0:13:20
+[2023/10/17 05:27:10] ppcls INFO: [Train][Epoch 22/60][Iter: 303/509]lr(LinearWarmup): 0.00007916, MultiLabelLoss: 1.27400, loss: 1.27400, batch_cost: 0.04106s, reader_cost: 0.00012, ips: 779.37122 samples/s, eta: 0:13:22
+[2023/10/17 05:27:14] ppcls INFO: [Train][Epoch 22/60][Iter: 404/509]lr(LinearWarmup): 0.00007870, MultiLabelLoss: 1.29573, loss: 1.29573, batch_cost: 0.04116s, reader_cost: 0.00013, ips: 777.42917 samples/s, eta: 0:13:20
+[2023/10/17 05:27:18] ppcls INFO: [Train][Epoch 22/60][Iter: 505/509]lr(LinearWarmup): 0.00007824, MultiLabelLoss: 1.32076, loss: 1.32076, batch_cost: 0.04117s, reader_cost: 0.00013, ips: 777.27153 samples/s, eta: 0:13:16
+[2023/10/17 05:27:18] ppcls INFO: [Train][Epoch 22/60][Avg]MultiLabelLoss: 1.32024, loss: 1.32024
+[2023/10/17 05:27:18] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:27:19] ppcls INFO: [Train][Epoch 23/60][Iter: 0/509]lr(LinearWarmup): 0.00007822, MultiLabelLoss: 0.52124, loss: 0.52124, batch_cost: 0.04166s, reader_cost: 0.00060, ips: 768.11828 samples/s, eta: 0:13:25
+[2023/10/17 05:27:23] ppcls INFO: [Train][Epoch 23/60][Iter: 101/509]lr(LinearWarmup): 0.00007775, MultiLabelLoss: 1.20038, loss: 1.20038, batch_cost: 0.04107s, reader_cost: 0.00013, ips: 779.10659 samples/s, eta: 0:13:10
+[2023/10/17 05:27:27] ppcls INFO: [Train][Epoch 23/60][Iter: 202/509]lr(LinearWarmup): 0.00007727, MultiLabelLoss: 1.20700, loss: 1.20700, batch_cost: 0.04094s, reader_cost: 0.00013, ips: 781.63059 samples/s, eta: 0:13:03
+[2023/10/17 05:27:31] ppcls INFO: [Train][Epoch 23/60][Iter: 303/509]lr(LinearWarmup): 0.00007680, MultiLabelLoss: 1.19847, loss: 1.19847, batch_cost: 0.04076s, reader_cost: 0.00014, ips: 785.01689 samples/s, eta: 0:12:56
+[2023/10/17 05:27:35] ppcls INFO: [Train][Epoch 23/60][Iter: 404/509]lr(LinearWarmup): 0.00007632, MultiLabelLoss: 1.21940, loss: 1.21940, batch_cost: 0.04077s, reader_cost: 0.00013, ips: 784.83739 samples/s, eta: 0:12:52
+[2023/10/17 05:27:39] ppcls INFO: [Train][Epoch 23/60][Iter: 505/509]lr(LinearWarmup): 0.00007583, MultiLabelLoss: 1.20173, loss: 1.20173, batch_cost: 0.04080s, reader_cost: 0.00013, ips: 784.36028 samples/s, eta: 0:12:48
+[2023/10/17 05:27:40] ppcls INFO: [Train][Epoch 23/60][Avg]MultiLabelLoss: 1.20264, loss: 1.20264
+[2023/10/17 05:27:40] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:27:40] ppcls INFO: [Train][Epoch 24/60][Iter: 0/509]lr(LinearWarmup): 0.00007582, MultiLabelLoss: 0.84781, loss: 0.84781, batch_cost: 0.04129s, reader_cost: 0.00060, ips: 774.94692 samples/s, eta: 0:12:57
+[2023/10/17 05:27:44] ppcls INFO: [Train][Epoch 24/60][Iter: 101/509]lr(LinearWarmup): 0.00007533, MultiLabelLoss: 1.06290, loss: 1.06290, batch_cost: 0.04231s, reader_cost: 0.00013, ips: 756.30438 samples/s, eta: 0:13:12
+[2023/10/17 05:27:48] ppcls INFO: [Train][Epoch 24/60][Iter: 202/509]lr(LinearWarmup): 0.00007484, MultiLabelLoss: 1.07454, loss: 1.07454, batch_cost: 0.04170s, reader_cost: 0.00013, ips: 767.29907 samples/s, eta: 0:12:57
+[2023/10/17 05:27:53] ppcls INFO: [Train][Epoch 24/60][Iter: 303/509]lr(LinearWarmup): 0.00007434, MultiLabelLoss: 1.10668, loss: 1.10668, batch_cost: 0.04136s, reader_cost: 0.00013, ips: 773.76809 samples/s, eta: 0:12:46
+[2023/10/17 05:27:57] ppcls INFO: [Train][Epoch 24/60][Iter: 404/509]lr(LinearWarmup): 0.00007385, MultiLabelLoss: 1.12372, loss: 1.12372, batch_cost: 0.04113s, reader_cost: 0.00013, ips: 777.98711 samples/s, eta: 0:12:38
+[2023/10/17 05:28:01] ppcls INFO: [Train][Epoch 24/60][Iter: 505/509]lr(LinearWarmup): 0.00007335, MultiLabelLoss: 1.12414, loss: 1.12414, batch_cost: 0.04119s, reader_cost: 0.00013, ips: 776.86156 samples/s, eta: 0:12:34
+[2023/10/17 05:28:01] ppcls INFO: [Train][Epoch 24/60][Avg]MultiLabelLoss: 1.12304, loss: 1.12304
+[2023/10/17 05:28:01] ppcls INFO: [Eval][Epoch 24][Iter: 0/1024], batch_cost: 0.24387s, reader_cost: 0.22444, ips: 131.21937 images/sec
+[2023/10/17 05:28:03] ppcls INFO: [Eval][Epoch 24][Iter: 101/1024], batch_cost: 0.02006s, reader_cost: 0.01058, ips: 1595.19415 images/sec
+[2023/10/17 05:28:05] ppcls INFO: [Eval][Epoch 24][Iter: 202/1024], batch_cost: 0.02018s, reader_cost: 0.01058, ips: 1585.94173 images/sec
+[2023/10/17 05:28:07] ppcls INFO: [Eval][Epoch 24][Iter: 303/1024], batch_cost: 0.02047s, reader_cost: 0.01089, ips: 1563.63714 images/sec
+[2023/10/17 05:28:10] ppcls INFO: [Eval][Epoch 24][Iter: 404/1024], batch_cost: 0.02047s, reader_cost: 0.01097, ips: 1563.10666 images/sec
+[2023/10/17 05:28:12] ppcls INFO: [Eval][Epoch 24][Iter: 505/1024], batch_cost: 0.02038s, reader_cost: 0.01083, ips: 1570.32684 images/sec
+[2023/10/17 05:28:14] ppcls INFO: [Eval][Epoch 24][Iter: 606/1024], batch_cost: 0.02167s, reader_cost: 0.01217, ips: 1476.49183 images/sec
+[2023/10/17 05:28:17] ppcls INFO: [Eval][Epoch 24][Iter: 707/1024], batch_cost: 0.02288s, reader_cost: 0.01348, ips: 1398.51180 images/sec
+[2023/10/17 05:28:20] ppcls INFO: [Eval][Epoch 24][Iter: 808/1024], batch_cost: 0.02334s, reader_cost: 0.01397, ips: 1370.96800 images/sec
+[2023/10/17 05:28:23] ppcls INFO: [Eval][Epoch 24][Iter: 909/1024], batch_cost: 0.02378s, reader_cost: 0.01443, ips: 1345.72963 images/sec
+[2023/10/17 05:28:26] ppcls INFO: [Eval][Epoch 24][Iter: 1010/1024], batch_cost: 0.02409s, reader_cost: 0.01476, ips: 1328.41293 images/sec
+[2023/10/17 05:28:26] ppcls INFO: [Eval][Epoch 24][Avg]evalres: ma: 0.60371 label_f1: 0.26246 label_pos_recall: 0.31097 label_neg_recall: 0.89645 instance_f1: 0.67000 instance_acc: 0.51311 instance_prec: 0.69314 instance_recall: 0.64835
+[2023/10/17 05:28:26] ppcls INFO: [Eval][Epoch 24][best metric: 0.6086306326821938]
+[2023/10/17 05:28:26] ppcls INFO: [Eval][Epoch 24][Iter: 0/1024], batch_cost: 0.20453s, reader_cost: 0.19314, ips: 156.45699 images/sec
+[2023/10/17 05:28:28] ppcls INFO: [Eval][Epoch 24][Iter: 101/1024], batch_cost: 0.02149s, reader_cost: 0.01211, ips: 1488.80458 images/sec
+[2023/10/17 05:28:30] ppcls INFO: [Eval][Epoch 24][Iter: 202/1024], batch_cost: 0.02024s, reader_cost: 0.01057, ips: 1581.10764 images/sec
+[2023/10/17 05:28:32] ppcls INFO: [Eval][Epoch 24][Iter: 303/1024], batch_cost: 0.02030s, reader_cost: 0.01069, ips: 1575.97161 images/sec
+[2023/10/17 05:28:34] ppcls INFO: [Eval][Epoch 24][Iter: 404/1024], batch_cost: 0.02042s, reader_cost: 0.01084, ips: 1567.17288 images/sec
+[2023/10/17 05:28:36] ppcls INFO: [Eval][Epoch 24][Iter: 505/1024], batch_cost: 0.02039s, reader_cost: 0.01078, ips: 1569.54513 images/sec
+[2023/10/17 05:28:39] ppcls INFO: [Eval][Epoch 24][Iter: 606/1024], batch_cost: 0.02172s, reader_cost: 0.01227, ips: 1473.30441 images/sec
+[2023/10/17 05:28:42] ppcls INFO: [Eval][Epoch 24][Iter: 707/1024], batch_cost: 0.02247s, reader_cost: 0.01311, ips: 1424.43147 images/sec
+[2023/10/17 05:28:45] ppcls INFO: [Eval][Epoch 24][Iter: 808/1024], batch_cost: 0.02288s, reader_cost: 0.01354, ips: 1398.68488 images/sec
+[2023/10/17 05:28:47] ppcls INFO: [Eval][Epoch 24][Iter: 909/1024], batch_cost: 0.02346s, reader_cost: 0.01416, ips: 1363.83570 images/sec
+[2023/10/17 05:28:50] ppcls INFO: [Eval][Epoch 24][Iter: 1010/1024], batch_cost: 0.02372s, reader_cost: 0.01446, ips: 1349.17544 images/sec
+[2023/10/17 05:28:51] ppcls INFO: [Eval][Epoch 24][Avg]evalres: ma: 0.59644 label_f1: 0.26059 label_pos_recall: 0.28838 label_neg_recall: 0.90450 instance_f1: 0.68751 instance_acc: 0.53348 instance_prec: 0.73384 instance_recall: 0.64668
+[2023/10/17 05:28:51] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:28:51] ppcls INFO: [Eval][Epoch 24][best metric ema: 0.5964438638377062]
+[2023/10/17 05:28:51] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:28:51] ppcls INFO: [Train][Epoch 25/60][Iter: 0/509]lr(LinearWarmup): 0.00007333, MultiLabelLoss: 1.34550, loss: 1.34550, batch_cost: 0.04164s, reader_cost: 0.00055, ips: 768.45003 samples/s, eta: 0:12:43
+[2023/10/17 05:28:55] ppcls INFO: [Train][Epoch 25/60][Iter: 101/509]lr(LinearWarmup): 0.00007283, MultiLabelLoss: 1.03759, loss: 1.03759, batch_cost: 0.04158s, reader_cost: 0.00012, ips: 769.51678 samples/s, eta: 0:12:37
+[2023/10/17 05:29:00] ppcls INFO: [Train][Epoch 25/60][Iter: 202/509]lr(LinearWarmup): 0.00007232, MultiLabelLoss: 1.03852, loss: 1.03852, batch_cost: 0.04176s, reader_cost: 0.00012, ips: 766.33927 samples/s, eta: 0:12:36
+[2023/10/17 05:29:04] ppcls INFO: [Train][Epoch 25/60][Iter: 303/509]lr(LinearWarmup): 0.00007181, MultiLabelLoss: 1.06093, loss: 1.06093, batch_cost: 0.04148s, reader_cost: 0.00012, ips: 771.40841 samples/s, eta: 0:12:27
+[2023/10/17 05:29:08] ppcls INFO: [Train][Epoch 25/60][Iter: 404/509]lr(LinearWarmup): 0.00007130, MultiLabelLoss: 1.06898, loss: 1.06898, batch_cost: 0.04132s, reader_cost: 0.00013, ips: 774.41448 samples/s, eta: 0:12:20
+[2023/10/17 05:29:12] ppcls INFO: [Train][Epoch 25/60][Iter: 505/509]lr(LinearWarmup): 0.00007079, MultiLabelLoss: 1.06796, loss: 1.06796, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.16975 samples/s, eta: 0:12:15
+[2023/10/17 05:29:12] ppcls INFO: [Train][Epoch 25/60][Avg]MultiLabelLoss: 1.06812, loss: 1.06812
+[2023/10/17 05:29:12] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:29:13] ppcls INFO: [Train][Epoch 26/60][Iter: 0/509]lr(LinearWarmup): 0.00007077, MultiLabelLoss: 0.96313, loss: 0.96313, batch_cost: 0.04183s, reader_cost: 0.00061, ips: 764.97365 samples/s, eta: 0:12:25
+[2023/10/17 05:29:17] ppcls INFO: [Train][Epoch 26/60][Iter: 101/509]lr(LinearWarmup): 0.00007025, MultiLabelLoss: 0.88491, loss: 0.88491, batch_cost: 0.04088s, reader_cost: 0.00014, ips: 782.83814 samples/s, eta: 0:12:04
+[2023/10/17 05:29:21] ppcls INFO: [Train][Epoch 26/60][Iter: 202/509]lr(LinearWarmup): 0.00006973, MultiLabelLoss: 0.90098, loss: 0.90098, batch_cost: 0.04095s, reader_cost: 0.00014, ips: 781.51630 samples/s, eta: 0:12:01
+[2023/10/17 05:29:25] ppcls INFO: [Train][Epoch 26/60][Iter: 303/509]lr(LinearWarmup): 0.00006921, MultiLabelLoss: 0.91495, loss: 0.91495, batch_cost: 0.04108s, reader_cost: 0.00014, ips: 778.95552 samples/s, eta: 0:11:59
+[2023/10/17 05:29:29] ppcls INFO: [Train][Epoch 26/60][Iter: 404/509]lr(LinearWarmup): 0.00006868, MultiLabelLoss: 0.91613, loss: 0.91613, batch_cost: 0.04114s, reader_cost: 0.00014, ips: 777.76652 samples/s, eta: 0:11:56
+[2023/10/17 05:29:33] ppcls INFO: [Train][Epoch 26/60][Iter: 505/509]lr(LinearWarmup): 0.00006816, MultiLabelLoss: 0.93318, loss: 0.93318, batch_cost: 0.04101s, reader_cost: 0.00014, ips: 780.32029 samples/s, eta: 0:11:49
+[2023/10/17 05:29:34] ppcls INFO: [Train][Epoch 26/60][Avg]MultiLabelLoss: 0.93286, loss: 0.93286
+[2023/10/17 05:29:34] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:29:34] ppcls INFO: [Train][Epoch 27/60][Iter: 0/509]lr(LinearWarmup): 0.00006814, MultiLabelLoss: 1.01624, loss: 1.01624, batch_cost: 0.04144s, reader_cost: 0.00055, ips: 772.24914 samples/s, eta: 0:11:57
+[2023/10/17 05:29:38] ppcls INFO: [Train][Epoch 27/60][Iter: 101/509]lr(LinearWarmup): 0.00006761, MultiLabelLoss: 0.87148, loss: 0.87148, batch_cost: 0.04066s, reader_cost: 0.00013, ips: 786.91850 samples/s, eta: 0:11:39
+[2023/10/17 05:29:42] ppcls INFO: [Train][Epoch 27/60][Iter: 202/509]lr(LinearWarmup): 0.00006707, MultiLabelLoss: 0.87010, loss: 0.87010, batch_cost: 0.04099s, reader_cost: 0.00013, ips: 780.76542 samples/s, eta: 0:11:41
+[2023/10/17 05:29:47] ppcls INFO: [Train][Epoch 27/60][Iter: 303/509]lr(LinearWarmup): 0.00006654, MultiLabelLoss: 0.88217, loss: 0.88217, batch_cost: 0.04116s, reader_cost: 0.00013, ips: 777.43595 samples/s, eta: 0:11:39
+[2023/10/17 05:29:51] ppcls INFO: [Train][Epoch 27/60][Iter: 404/509]lr(LinearWarmup): 0.00006600, MultiLabelLoss: 0.88733, loss: 0.88733, batch_cost: 0.04100s, reader_cost: 0.00013, ips: 780.42135 samples/s, eta: 0:11:33
+[2023/10/17 05:29:55] ppcls INFO: [Train][Epoch 27/60][Iter: 505/509]lr(LinearWarmup): 0.00006547, MultiLabelLoss: 0.89464, loss: 0.89464, batch_cost: 0.04096s, reader_cost: 0.00013, ips: 781.30058 samples/s, eta: 0:11:28
+[2023/10/17 05:29:55] ppcls INFO: [Train][Epoch 27/60][Avg]MultiLabelLoss: 0.89527, loss: 0.89527
+[2023/10/17 05:29:55] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:29:55] ppcls INFO: [Train][Epoch 28/60][Iter: 0/509]lr(LinearWarmup): 0.00006545, MultiLabelLoss: 1.02457, loss: 1.02457, batch_cost: 0.04148s, reader_cost: 0.00059, ips: 771.37294 samples/s, eta: 0:11:36
+[2023/10/17 05:30:00] ppcls INFO: [Train][Epoch 28/60][Iter: 101/509]lr(LinearWarmup): 0.00006491, MultiLabelLoss: 0.84901, loss: 0.84901, batch_cost: 0.04096s, reader_cost: 0.00013, ips: 781.34157 samples/s, eta: 0:11:23
+[2023/10/17 05:30:04] ppcls INFO: [Train][Epoch 28/60][Iter: 202/509]lr(LinearWarmup): 0.00006436, MultiLabelLoss: 0.80484, loss: 0.80484, batch_cost: 0.04101s, reader_cost: 0.00013, ips: 780.35054 samples/s, eta: 0:11:20
+[2023/10/17 05:30:08] ppcls INFO: [Train][Epoch 28/60][Iter: 303/509]lr(LinearWarmup): 0.00006382, MultiLabelLoss: 0.81363, loss: 0.81363, batch_cost: 0.04109s, reader_cost: 0.00013, ips: 778.69037 samples/s, eta: 0:11:17
+[2023/10/17 05:30:12] ppcls INFO: [Train][Epoch 28/60][Iter: 404/509]lr(LinearWarmup): 0.00006327, MultiLabelLoss: 0.81517, loss: 0.81517, batch_cost: 0.04096s, reader_cost: 0.00013, ips: 781.28400 samples/s, eta: 0:11:11
+[2023/10/17 05:30:16] ppcls INFO: [Train][Epoch 28/60][Iter: 505/509]lr(LinearWarmup): 0.00006273, MultiLabelLoss: 0.81667, loss: 0.81667, batch_cost: 0.04103s, reader_cost: 0.00013, ips: 779.85412 samples/s, eta: 0:11:08
+[2023/10/17 05:30:16] ppcls INFO: [Train][Epoch 28/60][Avg]MultiLabelLoss: 0.81644, loss: 0.81644
+[2023/10/17 05:30:16] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:30:17] ppcls INFO: [Train][Epoch 29/60][Iter: 0/509]lr(LinearWarmup): 0.00006271, MultiLabelLoss: 1.12688, loss: 1.12688, batch_cost: 0.04153s, reader_cost: 0.00056, ips: 770.57183 samples/s, eta: 0:11:16
+[2023/10/17 05:30:21] ppcls INFO: [Train][Epoch 29/60][Iter: 101/509]lr(LinearWarmup): 0.00006216, MultiLabelLoss: 0.74886, loss: 0.74886, batch_cost: 0.04092s, reader_cost: 0.00013, ips: 782.00435 samples/s, eta: 0:11:02
+[2023/10/17 05:30:25] ppcls INFO: [Train][Epoch 29/60][Iter: 202/509]lr(LinearWarmup): 0.00006161, MultiLabelLoss: 0.77192, loss: 0.77192, batch_cost: 0.04084s, reader_cost: 0.00012, ips: 783.45419 samples/s, eta: 0:10:57
+[2023/10/17 05:30:29] ppcls INFO: [Train][Epoch 29/60][Iter: 303/509]lr(LinearWarmup): 0.00006105, MultiLabelLoss: 0.78126, loss: 0.78126, batch_cost: 0.04099s, reader_cost: 0.00013, ips: 780.65806 samples/s, eta: 0:10:55
+[2023/10/17 05:30:33] ppcls INFO: [Train][Epoch 29/60][Iter: 404/509]lr(LinearWarmup): 0.00006050, MultiLabelLoss: 0.77713, loss: 0.77713, batch_cost: 0.04119s, reader_cost: 0.00013, ips: 776.94296 samples/s, eta: 0:10:54
+[2023/10/17 05:30:38] ppcls INFO: [Train][Epoch 29/60][Iter: 505/509]lr(LinearWarmup): 0.00005995, MultiLabelLoss: 0.77658, loss: 0.77658, batch_cost: 0.04123s, reader_cost: 0.00013, ips: 776.17234 samples/s, eta: 0:10:50
+[2023/10/17 05:30:38] ppcls INFO: [Train][Epoch 29/60][Avg]MultiLabelLoss: 0.77813, loss: 0.77813
+[2023/10/17 05:30:38] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:30:38] ppcls INFO: [Train][Epoch 30/60][Iter: 0/509]lr(LinearWarmup): 0.00005992, MultiLabelLoss: 0.58862, loss: 0.58862, batch_cost: 0.04178s, reader_cost: 0.00066, ips: 765.97569 samples/s, eta: 0:10:59
+[2023/10/17 05:30:42] ppcls INFO: [Train][Epoch 30/60][Iter: 101/509]lr(LinearWarmup): 0.00005937, MultiLabelLoss: 0.68158, loss: 0.68158, batch_cost: 0.04079s, reader_cost: 0.00013, ips: 784.55858 samples/s, eta: 0:10:39
+[2023/10/17 05:30:46] ppcls INFO: [Train][Epoch 30/60][Iter: 202/509]lr(LinearWarmup): 0.00005881, MultiLabelLoss: 0.69842, loss: 0.69842, batch_cost: 0.04087s, reader_cost: 0.00013, ips: 782.99098 samples/s, eta: 0:10:36
+[2023/10/17 05:30:51] ppcls INFO: [Train][Epoch 30/60][Iter: 303/509]lr(LinearWarmup): 0.00005825, MultiLabelLoss: 0.70272, loss: 0.70272, batch_cost: 0.04077s, reader_cost: 0.00013, ips: 784.97355 samples/s, eta: 0:10:30
+[2023/10/17 05:30:55] ppcls INFO: [Train][Epoch 30/60][Iter: 404/509]lr(LinearWarmup): 0.00005769, MultiLabelLoss: 0.71066, loss: 0.71066, batch_cost: 0.04070s, reader_cost: 0.00013, ips: 786.17423 samples/s, eta: 0:10:25
+[2023/10/17 05:30:59] ppcls INFO: [Train][Epoch 30/60][Iter: 505/509]lr(LinearWarmup): 0.00005713, MultiLabelLoss: 0.72418, loss: 0.72418, batch_cost: 0.04059s, reader_cost: 0.00013, ips: 788.45024 samples/s, eta: 0:10:19
+[2023/10/17 05:30:59] ppcls INFO: [Train][Epoch 30/60][Avg]MultiLabelLoss: 0.72350, loss: 0.72350
+[2023/10/17 05:30:59] ppcls INFO: [Eval][Epoch 30][Iter: 0/1024], batch_cost: 0.25077s, reader_cost: 0.23012, ips: 127.60886 images/sec
+[2023/10/17 05:31:01] ppcls INFO: [Eval][Epoch 30][Iter: 101/1024], batch_cost: 0.01934s, reader_cost: 0.00877, ips: 1654.22247 images/sec
+[2023/10/17 05:31:03] ppcls INFO: [Eval][Epoch 30][Iter: 202/1024], batch_cost: 0.01929s, reader_cost: 0.00903, ips: 1659.10806 images/sec
+[2023/10/17 05:31:05] ppcls INFO: [Eval][Epoch 30][Iter: 303/1024], batch_cost: 0.01961s, reader_cost: 0.00934, ips: 1631.74892 images/sec
+[2023/10/17 05:31:07] ppcls INFO: [Eval][Epoch 30][Iter: 404/1024], batch_cost: 0.01988s, reader_cost: 0.00976, ips: 1609.57844 images/sec
+[2023/10/17 05:31:09] ppcls INFO: [Eval][Epoch 30][Iter: 505/1024], batch_cost: 0.01993s, reader_cost: 0.00990, ips: 1605.22591 images/sec
+[2023/10/17 05:31:12] ppcls INFO: [Eval][Epoch 30][Iter: 606/1024], batch_cost: 0.02145s, reader_cost: 0.01168, ips: 1491.50500 images/sec
+[2023/10/17 05:31:15] ppcls INFO: [Eval][Epoch 30][Iter: 707/1024], batch_cost: 0.02239s, reader_cost: 0.01271, ips: 1429.22988 images/sec
+[2023/10/17 05:31:18] ppcls INFO: [Eval][Epoch 30][Iter: 808/1024], batch_cost: 0.02298s, reader_cost: 0.01336, ips: 1392.71869 images/sec
+[2023/10/17 05:31:21] ppcls INFO: [Eval][Epoch 30][Iter: 909/1024], batch_cost: 0.02354s, reader_cost: 0.01393, ips: 1359.38169 images/sec
+[2023/10/17 05:31:23] ppcls INFO: [Eval][Epoch 30][Iter: 1010/1024], batch_cost: 0.02396s, reader_cost: 0.01442, ips: 1335.34055 images/sec
+[2023/10/17 05:31:24] ppcls INFO: [Eval][Epoch 30][Avg]evalres: ma: 0.60594 label_f1: 0.26423 label_pos_recall: 0.31667 label_neg_recall: 0.89522 instance_f1: 0.66638 instance_acc: 0.50896 instance_prec: 0.68788 instance_recall: 0.64618
+[2023/10/17 05:31:24] ppcls INFO: [Eval][Epoch 30][best metric: 0.6086306326821938]
+[2023/10/17 05:31:24] ppcls INFO: [Eval][Epoch 30][Iter: 0/1024], batch_cost: 0.23475s, reader_cost: 0.21961, ips: 136.31535 images/sec
+[2023/10/17 05:31:26] ppcls INFO: [Eval][Epoch 30][Iter: 101/1024], batch_cost: 0.02001s, reader_cost: 0.00972, ips: 1599.32028 images/sec
+[2023/10/17 05:31:28] ppcls INFO: [Eval][Epoch 30][Iter: 202/1024], batch_cost: 0.01972s, reader_cost: 0.00962, ips: 1622.39565 images/sec
+[2023/10/17 05:31:30] ppcls INFO: [Eval][Epoch 30][Iter: 303/1024], batch_cost: 0.01988s, reader_cost: 0.00985, ips: 1609.47450 images/sec
+[2023/10/17 05:31:32] ppcls INFO: [Eval][Epoch 30][Iter: 404/1024], batch_cost: 0.01997s, reader_cost: 0.01004, ips: 1602.37933 images/sec
+[2023/10/17 05:31:34] ppcls INFO: [Eval][Epoch 30][Iter: 505/1024], batch_cost: 0.01991s, reader_cost: 0.00996, ips: 1607.05024 images/sec
+[2023/10/17 05:31:37] ppcls INFO: [Eval][Epoch 30][Iter: 606/1024], batch_cost: 0.02132s, reader_cost: 0.01152, ips: 1500.83593 images/sec
+[2023/10/17 05:31:40] ppcls INFO: [Eval][Epoch 30][Iter: 707/1024], batch_cost: 0.02201s, reader_cost: 0.01231, ips: 1454.12790 images/sec
+[2023/10/17 05:31:42] ppcls INFO: [Eval][Epoch 30][Iter: 808/1024], batch_cost: 0.02234s, reader_cost: 0.01272, ips: 1432.57701 images/sec
+[2023/10/17 05:31:45] ppcls INFO: [Eval][Epoch 30][Iter: 909/1024], batch_cost: 0.02293s, reader_cost: 0.01340, ips: 1395.69628 images/sec
+[2023/10/17 05:31:47] ppcls INFO: [Eval][Epoch 30][Iter: 1010/1024], batch_cost: 0.02327s, reader_cost: 0.01382, ips: 1375.39002 images/sec
+[2023/10/17 05:31:48] ppcls INFO: [Eval][Epoch 30][Avg]evalres: ma: 0.60761 label_f1: 0.27720 label_pos_recall: 0.31220 label_neg_recall: 0.90302 instance_f1: 0.69222 instance_acc: 0.53958 instance_prec: 0.72562 instance_recall: 0.66176
+[2023/10/17 05:31:48] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:31:48] ppcls INFO: [Eval][Epoch 30][best metric ema: 0.6076128628341231]
+[2023/10/17 05:31:48] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/epoch_30
+[2023/10/17 05:31:48] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:31:49] ppcls INFO: [Train][Epoch 31/60][Iter: 0/509]lr(LinearWarmup): 0.00005711, MultiLabelLoss: 0.61919, loss: 0.61919, batch_cost: 0.04114s, reader_cost: 0.00064, ips: 777.85018 samples/s, eta: 0:10:28
+[2023/10/17 05:31:53] ppcls INFO: [Train][Epoch 31/60][Iter: 101/509]lr(LinearWarmup): 0.00005655, MultiLabelLoss: 0.66689, loss: 0.66689, batch_cost: 0.04172s, reader_cost: 0.00013, ips: 766.94019 samples/s, eta: 0:10:32
+[2023/10/17 05:31:57] ppcls INFO: [Train][Epoch 31/60][Iter: 202/509]lr(LinearWarmup): 0.00005599, MultiLabelLoss: 0.66980, loss: 0.66980, batch_cost: 0.04125s, reader_cost: 0.00013, ips: 775.75896 samples/s, eta: 0:10:21
+[2023/10/17 05:32:01] ppcls INFO: [Train][Epoch 31/60][Iter: 303/509]lr(LinearWarmup): 0.00005542, MultiLabelLoss: 0.69082, loss: 0.69082, batch_cost: 0.04132s, reader_cost: 0.00013, ips: 774.48598 samples/s, eta: 0:10:18
+[2023/10/17 05:32:05] ppcls INFO: [Train][Epoch 31/60][Iter: 404/509]lr(LinearWarmup): 0.00005486, MultiLabelLoss: 0.68368, loss: 0.68368, batch_cost: 0.04132s, reader_cost: 0.00013, ips: 774.44215 samples/s, eta: 0:10:14
+[2023/10/17 05:32:09] ppcls INFO: [Train][Epoch 31/60][Iter: 505/509]lr(LinearWarmup): 0.00005430, MultiLabelLoss: 0.67599, loss: 0.67599, batch_cost: 0.04137s, reader_cost: 0.00013, ips: 773.54496 samples/s, eta: 0:10:10
+[2023/10/17 05:32:10] ppcls INFO: [Train][Epoch 31/60][Avg]MultiLabelLoss: 0.67695, loss: 0.67695
+[2023/10/17 05:32:10] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:32:10] ppcls INFO: [Train][Epoch 32/60][Iter: 0/509]lr(LinearWarmup): 0.00005427, MultiLabelLoss: 0.48587, loss: 0.48587, batch_cost: 0.04193s, reader_cost: 0.00067, ips: 763.26077 samples/s, eta: 0:10:18
+[2023/10/17 05:32:14] ppcls INFO: [Train][Epoch 32/60][Iter: 101/509]lr(LinearWarmup): 0.00005371, MultiLabelLoss: 0.60901, loss: 0.60901, batch_cost: 0.04080s, reader_cost: 0.00012, ips: 784.38335 samples/s, eta: 0:09:58
+[2023/10/17 05:32:18] ppcls INFO: [Train][Epoch 32/60][Iter: 202/509]lr(LinearWarmup): 0.00005314, MultiLabelLoss: 0.60856, loss: 0.60856, batch_cost: 0.04083s, reader_cost: 0.00013, ips: 783.82368 samples/s, eta: 0:09:54
+[2023/10/17 05:32:23] ppcls INFO: [Train][Epoch 32/60][Iter: 303/509]lr(LinearWarmup): 0.00005258, MultiLabelLoss: 0.60886, loss: 0.60886, batch_cost: 0.04129s, reader_cost: 0.00013, ips: 774.94775 samples/s, eta: 0:09:57
+[2023/10/17 05:32:27] ppcls INFO: [Train][Epoch 32/60][Iter: 404/509]lr(LinearWarmup): 0.00005201, MultiLabelLoss: 0.62008, loss: 0.62008, batch_cost: 0.04130s, reader_cost: 0.00013, ips: 774.73467 samples/s, eta: 0:09:53
+[2023/10/17 05:32:31] ppcls INFO: [Train][Epoch 32/60][Iter: 505/509]lr(LinearWarmup): 0.00005144, MultiLabelLoss: 0.62450, loss: 0.62450, batch_cost: 0.04127s, reader_cost: 0.00013, ips: 775.44669 samples/s, eta: 0:09:48
+[2023/10/17 05:32:31] ppcls INFO: [Train][Epoch 32/60][Avg]MultiLabelLoss: 0.62438, loss: 0.62438
+[2023/10/17 05:32:31] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:32:32] ppcls INFO: [Train][Epoch 33/60][Iter: 0/509]lr(LinearWarmup): 0.00005142, MultiLabelLoss: 0.46341, loss: 0.46341, batch_cost: 0.04179s, reader_cost: 0.00063, ips: 765.67634 samples/s, eta: 0:09:55
+[2023/10/17 05:32:36] ppcls INFO: [Train][Epoch 33/60][Iter: 101/509]lr(LinearWarmup): 0.00005086, MultiLabelLoss: 0.56419, loss: 0.56419, batch_cost: 0.04111s, reader_cost: 0.00013, ips: 778.44401 samples/s, eta: 0:09:41
+[2023/10/17 05:32:40] ppcls INFO: [Train][Epoch 33/60][Iter: 202/509]lr(LinearWarmup): 0.00005029, MultiLabelLoss: 0.58269, loss: 0.58269, batch_cost: 0.04122s, reader_cost: 0.00013, ips: 776.37537 samples/s, eta: 0:09:39
+[2023/10/17 05:32:44] ppcls INFO: [Train][Epoch 33/60][Iter: 303/509]lr(LinearWarmup): 0.00004972, MultiLabelLoss: 0.59234, loss: 0.59234, batch_cost: 0.04117s, reader_cost: 0.00013, ips: 777.34042 samples/s, eta: 0:09:34
+[2023/10/17 05:32:48] ppcls INFO: [Train][Epoch 33/60][Iter: 404/509]lr(LinearWarmup): 0.00004916, MultiLabelLoss: 0.59409, loss: 0.59409, batch_cost: 0.04116s, reader_cost: 0.00013, ips: 777.51043 samples/s, eta: 0:09:29
+[2023/10/17 05:32:52] ppcls INFO: [Train][Epoch 33/60][Iter: 505/509]lr(LinearWarmup): 0.00004859, MultiLabelLoss: 0.59438, loss: 0.59438, batch_cost: 0.04108s, reader_cost: 0.00013, ips: 778.91092 samples/s, eta: 0:09:24
+[2023/10/17 05:32:53] ppcls INFO: [Train][Epoch 33/60][Avg]MultiLabelLoss: 0.59517, loss: 0.59517
+[2023/10/17 05:32:53] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:32:53] ppcls INFO: [Train][Epoch 34/60][Iter: 0/509]lr(LinearWarmup): 0.00004857, MultiLabelLoss: 0.58794, loss: 0.58794, batch_cost: 0.04155s, reader_cost: 0.00058, ips: 770.16524 samples/s, eta: 0:09:31
+[2023/10/17 05:32:57] ppcls INFO: [Train][Epoch 34/60][Iter: 101/509]lr(LinearWarmup): 0.00004800, MultiLabelLoss: 0.57924, loss: 0.57924, batch_cost: 0.04084s, reader_cost: 0.00013, ips: 783.62319 samples/s, eta: 0:09:17
+[2023/10/17 05:33:01] ppcls INFO: [Train][Epoch 34/60][Iter: 202/509]lr(LinearWarmup): 0.00004743, MultiLabelLoss: 0.54761, loss: 0.54761, batch_cost: 0.04168s, reader_cost: 0.00013, ips: 767.79995 samples/s, eta: 0:09:24
+[2023/10/17 05:33:06] ppcls INFO: [Train][Epoch 34/60][Iter: 303/509]lr(LinearWarmup): 0.00004687, MultiLabelLoss: 0.57264, loss: 0.57264, batch_cost: 0.04154s, reader_cost: 0.00013, ips: 770.26169 samples/s, eta: 0:09:18
+[2023/10/17 05:33:10] ppcls INFO: [Train][Epoch 34/60][Iter: 404/509]lr(LinearWarmup): 0.00004630, MultiLabelLoss: 0.55909, loss: 0.55909, batch_cost: 0.04145s, reader_cost: 0.00013, ips: 771.98294 samples/s, eta: 0:09:12
+[2023/10/17 05:33:14] ppcls INFO: [Train][Epoch 34/60][Iter: 505/509]lr(LinearWarmup): 0.00004574, MultiLabelLoss: 0.55765, loss: 0.55765, batch_cost: 0.04124s, reader_cost: 0.00013, ips: 775.87159 samples/s, eta: 0:09:05
+[2023/10/17 05:33:14] ppcls INFO: [Train][Epoch 34/60][Avg]MultiLabelLoss: 0.55629, loss: 0.55629
+[2023/10/17 05:33:14] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:33:14] ppcls INFO: [Train][Epoch 35/60][Iter: 0/509]lr(LinearWarmup): 0.00004572, MultiLabelLoss: 0.56352, loss: 0.56352, batch_cost: 0.04177s, reader_cost: 0.00063, ips: 766.15035 samples/s, eta: 0:09:12
+[2023/10/17 05:33:19] ppcls INFO: [Train][Epoch 35/60][Iter: 101/509]lr(LinearWarmup): 0.00004515, MultiLabelLoss: 0.52351, loss: 0.52351, batch_cost: 0.04180s, reader_cost: 0.00012, ips: 765.46751 samples/s, eta: 0:09:09
+[2023/10/17 05:33:23] ppcls INFO: [Train][Epoch 35/60][Iter: 202/509]lr(LinearWarmup): 0.00004459, MultiLabelLoss: 0.52131, loss: 0.52131, batch_cost: 0.04108s, reader_cost: 0.00013, ips: 779.01787 samples/s, eta: 0:08:55
+[2023/10/17 05:33:27] ppcls INFO: [Train][Epoch 35/60][Iter: 303/509]lr(LinearWarmup): 0.00004402, MultiLabelLoss: 0.51671, loss: 0.51671, batch_cost: 0.04106s, reader_cost: 0.00013, ips: 779.32963 samples/s, eta: 0:08:50
+[2023/10/17 05:33:31] ppcls INFO: [Train][Epoch 35/60][Iter: 404/509]lr(LinearWarmup): 0.00004346, MultiLabelLoss: 0.52494, loss: 0.52494, batch_cost: 0.04101s, reader_cost: 0.00014, ips: 780.36390 samples/s, eta: 0:08:46
+[2023/10/17 05:33:35] ppcls INFO: [Train][Epoch 35/60][Iter: 505/509]lr(LinearWarmup): 0.00004290, MultiLabelLoss: 0.52966, loss: 0.52966, batch_cost: 0.04095s, reader_cost: 0.00014, ips: 781.41799 samples/s, eta: 0:08:41
+[2023/10/17 05:33:35] ppcls INFO: [Train][Epoch 35/60][Avg]MultiLabelLoss: 0.52997, loss: 0.52997
+[2023/10/17 05:33:35] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:33:36] ppcls INFO: [Train][Epoch 36/60][Iter: 0/509]lr(LinearWarmup): 0.00004288, MultiLabelLoss: 0.72988, loss: 0.72988, batch_cost: 0.04146s, reader_cost: 0.00057, ips: 771.85508 samples/s, eta: 0:08:47
+[2023/10/17 05:33:40] ppcls INFO: [Train][Epoch 36/60][Iter: 101/509]lr(LinearWarmup): 0.00004232, MultiLabelLoss: 0.48552, loss: 0.48552, batch_cost: 0.04071s, reader_cost: 0.00014, ips: 786.12133 samples/s, eta: 0:08:33
+[2023/10/17 05:33:44] ppcls INFO: [Train][Epoch 36/60][Iter: 202/509]lr(LinearWarmup): 0.00004176, MultiLabelLoss: 0.47850, loss: 0.47850, batch_cost: 0.04074s, reader_cost: 0.00014, ips: 785.42273 samples/s, eta: 0:08:30
+[2023/10/17 05:33:48] ppcls INFO: [Train][Epoch 36/60][Iter: 303/509]lr(LinearWarmup): 0.00004120, MultiLabelLoss: 0.48095, loss: 0.48095, batch_cost: 0.04070s, reader_cost: 0.00014, ips: 786.24024 samples/s, eta: 0:08:25
+[2023/10/17 05:33:52] ppcls INFO: [Train][Epoch 36/60][Iter: 404/509]lr(LinearWarmup): 0.00004064, MultiLabelLoss: 0.48613, loss: 0.48613, batch_cost: 0.04069s, reader_cost: 0.00014, ips: 786.39319 samples/s, eta: 0:08:21
+[2023/10/17 05:33:56] ppcls INFO: [Train][Epoch 36/60][Iter: 505/509]lr(LinearWarmup): 0.00004009, MultiLabelLoss: 0.48059, loss: 0.48059, batch_cost: 0.04059s, reader_cost: 0.00013, ips: 788.32325 samples/s, eta: 0:08:16
+[2023/10/17 05:33:56] ppcls INFO: [Train][Epoch 36/60][Avg]MultiLabelLoss: 0.48096, loss: 0.48096
+[2023/10/17 05:33:57] ppcls INFO: [Eval][Epoch 36][Iter: 0/1024], batch_cost: 0.21886s, reader_cost: 0.20304, ips: 146.21448 images/sec
+[2023/10/17 05:33:59] ppcls INFO: [Eval][Epoch 36][Iter: 101/1024], batch_cost: 0.02020s, reader_cost: 0.01126, ips: 1584.07905 images/sec
+[2023/10/17 05:34:01] ppcls INFO: [Eval][Epoch 36][Iter: 202/1024], batch_cost: 0.02005s, reader_cost: 0.01064, ips: 1596.08479 images/sec
+[2023/10/17 05:34:03] ppcls INFO: [Eval][Epoch 36][Iter: 303/1024], batch_cost: 0.02047s, reader_cost: 0.01095, ips: 1562.91790 images/sec
+[2023/10/17 05:34:05] ppcls INFO: [Eval][Epoch 36][Iter: 404/1024], batch_cost: 0.02059s, reader_cost: 0.01118, ips: 1554.49318 images/sec
+[2023/10/17 05:34:07] ppcls INFO: [Eval][Epoch 36][Iter: 505/1024], batch_cost: 0.02033s, reader_cost: 0.01082, ips: 1574.24540 images/sec
+[2023/10/17 05:34:10] ppcls INFO: [Eval][Epoch 36][Iter: 606/1024], batch_cost: 0.02154s, reader_cost: 0.01215, ips: 1485.56003 images/sec
+[2023/10/17 05:34:12] ppcls INFO: [Eval][Epoch 36][Iter: 707/1024], batch_cost: 0.02239s, reader_cost: 0.01308, ips: 1429.07801 images/sec
+[2023/10/17 05:34:15] ppcls INFO: [Eval][Epoch 36][Iter: 808/1024], batch_cost: 0.02286s, reader_cost: 0.01357, ips: 1399.80581 images/sec
+[2023/10/17 05:34:18] ppcls INFO: [Eval][Epoch 36][Iter: 909/1024], batch_cost: 0.02340s, reader_cost: 0.01409, ips: 1367.51037 images/sec
+[2023/10/17 05:34:21] ppcls INFO: [Eval][Epoch 36][Iter: 1010/1024], batch_cost: 0.02372s, reader_cost: 0.01442, ips: 1348.96693 images/sec
+[2023/10/17 05:34:21] ppcls INFO: [Eval][Epoch 36][Avg]evalres: ma: 0.60303 label_f1: 0.26666 label_pos_recall: 0.31067 label_neg_recall: 0.89540 instance_f1: 0.67735 instance_acc: 0.52054 instance_prec: 0.70027 instance_recall: 0.65588
+[2023/10/17 05:34:21] ppcls INFO: [Eval][Epoch 36][best metric: 0.6086306326821938]
+[2023/10/17 05:34:21] ppcls INFO: [Eval][Epoch 36][Iter: 0/1024], batch_cost: 0.22873s, reader_cost: 0.21288, ips: 139.90165 images/sec
+[2023/10/17 05:34:23] ppcls INFO: [Eval][Epoch 36][Iter: 101/1024], batch_cost: 0.02035s, reader_cost: 0.01115, ips: 1572.68945 images/sec
+[2023/10/17 05:34:25] ppcls INFO: [Eval][Epoch 36][Iter: 202/1024], batch_cost: 0.01997s, reader_cost: 0.01028, ips: 1602.54794 images/sec
+[2023/10/17 05:34:27] ppcls INFO: [Eval][Epoch 36][Iter: 303/1024], batch_cost: 0.02037s, reader_cost: 0.01078, ips: 1570.94742 images/sec
+[2023/10/17 05:34:30] ppcls INFO: [Eval][Epoch 36][Iter: 404/1024], batch_cost: 0.02038s, reader_cost: 0.01078, ips: 1570.52470 images/sec
+[2023/10/17 05:34:31] ppcls INFO: [Eval][Epoch 36][Iter: 505/1024], batch_cost: 0.02018s, reader_cost: 0.01048, ips: 1585.73317 images/sec
+[2023/10/17 05:34:34] ppcls INFO: [Eval][Epoch 36][Iter: 606/1024], batch_cost: 0.02169s, reader_cost: 0.01215, ips: 1475.39401 images/sec
+[2023/10/17 05:34:37] ppcls INFO: [Eval][Epoch 36][Iter: 707/1024], batch_cost: 0.02233s, reader_cost: 0.01288, ips: 1432.97308 images/sec
+[2023/10/17 05:34:40] ppcls INFO: [Eval][Epoch 36][Iter: 808/1024], batch_cost: 0.02264s, reader_cost: 0.01323, ips: 1413.56223 images/sec
+[2023/10/17 05:34:42] ppcls INFO: [Eval][Epoch 36][Iter: 909/1024], batch_cost: 0.02314s, reader_cost: 0.01380, ips: 1382.88380 images/sec
+[2023/10/17 05:34:45] ppcls INFO: [Eval][Epoch 36][Iter: 1010/1024], batch_cost: 0.02355s, reader_cost: 0.01427, ips: 1358.84768 images/sec
+[2023/10/17 05:34:45] ppcls INFO: [Eval][Epoch 36][Avg]evalres: ma: 0.61291 label_f1: 0.27575 label_pos_recall: 0.32389 label_neg_recall: 0.90194 instance_f1: 0.69141 instance_acc: 0.53890 instance_prec: 0.71863 instance_recall: 0.66619
+[2023/10/17 05:34:46] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:34:46] ppcls INFO: [Eval][Epoch 36][best metric ema: 0.6129142338969432]
+[2023/10/17 05:34:46] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:34:46] ppcls INFO: [Train][Epoch 37/60][Iter: 0/509]lr(LinearWarmup): 0.00004006, MultiLabelLoss: 0.47735, loss: 0.47735, batch_cost: 0.04112s, reader_cost: 0.00062, ips: 778.18229 samples/s, eta: 0:08:22
+[2023/10/17 05:34:50] ppcls INFO: [Train][Epoch 37/60][Iter: 101/509]lr(LinearWarmup): 0.00003951, MultiLabelLoss: 0.42667, loss: 0.42667, batch_cost: 0.04022s, reader_cost: 0.00013, ips: 795.64206 samples/s, eta: 0:08:07
+[2023/10/17 05:34:54] ppcls INFO: [Train][Epoch 37/60][Iter: 202/509]lr(LinearWarmup): 0.00003896, MultiLabelLoss: 0.44590, loss: 0.44590, batch_cost: 0.04104s, reader_cost: 0.00013, ips: 779.73473 samples/s, eta: 0:08:13
+[2023/10/17 05:34:59] ppcls INFO: [Train][Epoch 37/60][Iter: 303/509]lr(LinearWarmup): 0.00003840, MultiLabelLoss: 0.45303, loss: 0.45303, batch_cost: 0.04131s, reader_cost: 0.00013, ips: 774.70022 samples/s, eta: 0:08:12
+[2023/10/17 05:35:03] ppcls INFO: [Train][Epoch 37/60][Iter: 404/509]lr(LinearWarmup): 0.00003785, MultiLabelLoss: 0.47088, loss: 0.47088, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.11585 samples/s, eta: 0:08:07
+[2023/10/17 05:35:07] ppcls INFO: [Train][Epoch 37/60][Iter: 505/509]lr(LinearWarmup): 0.00003731, MultiLabelLoss: 0.47453, loss: 0.47453, batch_cost: 0.04113s, reader_cost: 0.00013, ips: 778.07176 samples/s, eta: 0:08:01
+[2023/10/17 05:35:07] ppcls INFO: [Train][Epoch 37/60][Avg]MultiLabelLoss: 0.47413, loss: 0.47413
+[2023/10/17 05:35:07] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:35:07] ppcls INFO: [Train][Epoch 38/60][Iter: 0/509]lr(LinearWarmup): 0.00003728, MultiLabelLoss: 0.32604, loss: 0.32604, batch_cost: 0.04161s, reader_cost: 0.00055, ips: 768.99841 samples/s, eta: 0:08:07
+[2023/10/17 05:35:12] ppcls INFO: [Train][Epoch 38/60][Iter: 101/509]lr(LinearWarmup): 0.00003674, MultiLabelLoss: 0.44961, loss: 0.44961, batch_cost: 0.04091s, reader_cost: 0.00013, ips: 782.17705 samples/s, eta: 0:07:54
+[2023/10/17 05:35:16] ppcls INFO: [Train][Epoch 38/60][Iter: 202/509]lr(LinearWarmup): 0.00003619, MultiLabelLoss: 0.44972, loss: 0.44972, batch_cost: 0.04093s, reader_cost: 0.00014, ips: 781.77306 samples/s, eta: 0:07:50
+[2023/10/17 05:35:20] ppcls INFO: [Train][Epoch 38/60][Iter: 303/509]lr(LinearWarmup): 0.00003565, MultiLabelLoss: 0.45275, loss: 0.45275, batch_cost: 0.04060s, reader_cost: 0.00014, ips: 788.17404 samples/s, eta: 0:07:43
+[2023/10/17 05:35:24] ppcls INFO: [Train][Epoch 38/60][Iter: 404/509]lr(LinearWarmup): 0.00003511, MultiLabelLoss: 0.45475, loss: 0.45475, batch_cost: 0.04042s, reader_cost: 0.00013, ips: 791.76356 samples/s, eta: 0:07:36
+[2023/10/17 05:35:28] ppcls INFO: [Train][Epoch 38/60][Iter: 505/509]lr(LinearWarmup): 0.00003457, MultiLabelLoss: 0.45406, loss: 0.45406, batch_cost: 0.04042s, reader_cost: 0.00013, ips: 791.61022 samples/s, eta: 0:07:32
+[2023/10/17 05:35:28] ppcls INFO: [Train][Epoch 38/60][Avg]MultiLabelLoss: 0.45519, loss: 0.45519
+[2023/10/17 05:35:28] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:35:28] ppcls INFO: [Train][Epoch 39/60][Iter: 0/509]lr(LinearWarmup): 0.00003454, MultiLabelLoss: 0.31926, loss: 0.31926, batch_cost: 0.04088s, reader_cost: 0.00056, ips: 782.69714 samples/s, eta: 0:07:37
+[2023/10/17 05:35:33] ppcls INFO: [Train][Epoch 39/60][Iter: 101/509]lr(LinearWarmup): 0.00003401, MultiLabelLoss: 0.38672, loss: 0.38672, batch_cost: 0.04048s, reader_cost: 0.00014, ips: 790.51577 samples/s, eta: 0:07:29
+[2023/10/17 05:35:37] ppcls INFO: [Train][Epoch 39/60][Iter: 202/509]lr(LinearWarmup): 0.00003347, MultiLabelLoss: 0.40866, loss: 0.40866, batch_cost: 0.04052s, reader_cost: 0.00013, ips: 789.70031 samples/s, eta: 0:07:25
+[2023/10/17 05:35:41] ppcls INFO: [Train][Epoch 39/60][Iter: 303/509]lr(LinearWarmup): 0.00003294, MultiLabelLoss: 0.41016, loss: 0.41016, batch_cost: 0.04050s, reader_cost: 0.00013, ips: 790.06014 samples/s, eta: 0:07:21
+[2023/10/17 05:35:45] ppcls INFO: [Train][Epoch 39/60][Iter: 404/509]lr(LinearWarmup): 0.00003240, MultiLabelLoss: 0.41421, loss: 0.41421, batch_cost: 0.04070s, reader_cost: 0.00013, ips: 786.19373 samples/s, eta: 0:07:19
+[2023/10/17 05:35:49] ppcls INFO: [Train][Epoch 39/60][Iter: 505/509]lr(LinearWarmup): 0.00003188, MultiLabelLoss: 0.42285, loss: 0.42285, batch_cost: 0.04086s, reader_cost: 0.00013, ips: 783.15714 samples/s, eta: 0:07:16
+[2023/10/17 05:35:49] ppcls INFO: [Train][Epoch 39/60][Avg]MultiLabelLoss: 0.42268, loss: 0.42268
+[2023/10/17 05:35:49] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:35:50] ppcls INFO: [Train][Epoch 40/60][Iter: 0/509]lr(LinearWarmup): 0.00003185, MultiLabelLoss: 0.33961, loss: 0.33961, batch_cost: 0.04142s, reader_cost: 0.00062, ips: 772.49133 samples/s, eta: 0:07:22
+[2023/10/17 05:35:54] ppcls INFO: [Train][Epoch 40/60][Iter: 101/509]lr(LinearWarmup): 0.00003133, MultiLabelLoss: 0.45244, loss: 0.45244, batch_cost: 0.04251s, reader_cost: 0.00014, ips: 752.67940 samples/s, eta: 0:07:30
+[2023/10/17 05:35:58] ppcls INFO: [Train][Epoch 40/60][Iter: 202/509]lr(LinearWarmup): 0.00003080, MultiLabelLoss: 0.43235, loss: 0.43235, batch_cost: 0.04139s, reader_cost: 0.00013, ips: 773.15410 samples/s, eta: 0:07:14
+[2023/10/17 05:36:02] ppcls INFO: [Train][Epoch 40/60][Iter: 303/509]lr(LinearWarmup): 0.00003028, MultiLabelLoss: 0.43192, loss: 0.43192, batch_cost: 0.04136s, reader_cost: 0.00013, ips: 773.67113 samples/s, eta: 0:07:09
+[2023/10/17 05:36:06] ppcls INFO: [Train][Epoch 40/60][Iter: 404/509]lr(LinearWarmup): 0.00002976, MultiLabelLoss: 0.41847, loss: 0.41847, batch_cost: 0.04125s, reader_cost: 0.00014, ips: 775.80631 samples/s, eta: 0:07:04
+[2023/10/17 05:36:11] ppcls INFO: [Train][Epoch 40/60][Iter: 505/509]lr(LinearWarmup): 0.00002924, MultiLabelLoss: 0.41518, loss: 0.41518, batch_cost: 0.04135s, reader_cost: 0.00014, ips: 773.91548 samples/s, eta: 0:07:01
+[2023/10/17 05:36:11] ppcls INFO: [Train][Epoch 40/60][Avg]MultiLabelLoss: 0.41569, loss: 0.41569
+[2023/10/17 05:36:11] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:36:11] ppcls INFO: [Train][Epoch 41/60][Iter: 0/509]lr(LinearWarmup): 0.00002922, MultiLabelLoss: 0.43221, loss: 0.43221, batch_cost: 0.04184s, reader_cost: 0.00056, ips: 764.79596 samples/s, eta: 0:07:05
+[2023/10/17 05:36:15] ppcls INFO: [Train][Epoch 41/60][Iter: 101/509]lr(LinearWarmup): 0.00002871, MultiLabelLoss: 0.36671, loss: 0.36671, batch_cost: 0.04154s, reader_cost: 0.00014, ips: 770.31197 samples/s, eta: 0:06:58
+[2023/10/17 05:36:20] ppcls INFO: [Train][Epoch 41/60][Iter: 202/509]lr(LinearWarmup): 0.00002820, MultiLabelLoss: 0.38499, loss: 0.38499, batch_cost: 0.04157s, reader_cost: 0.00013, ips: 769.84727 samples/s, eta: 0:06:54
+[2023/10/17 05:36:24] ppcls INFO: [Train][Epoch 41/60][Iter: 303/509]lr(LinearWarmup): 0.00002769, MultiLabelLoss: 0.38393, loss: 0.38393, batch_cost: 0.04113s, reader_cost: 0.00013, ips: 778.11203 samples/s, eta: 0:06:46
+[2023/10/17 05:36:28] ppcls INFO: [Train][Epoch 41/60][Iter: 404/509]lr(LinearWarmup): 0.00002718, MultiLabelLoss: 0.37301, loss: 0.37301, batch_cost: 0.04115s, reader_cost: 0.00013, ips: 777.59571 samples/s, eta: 0:06:42
+[2023/10/17 05:36:32] ppcls INFO: [Train][Epoch 41/60][Iter: 505/509]lr(LinearWarmup): 0.00002668, MultiLabelLoss: 0.37769, loss: 0.37769, batch_cost: 0.04110s, reader_cost: 0.00013, ips: 778.67433 samples/s, eta: 0:06:37
+[2023/10/17 05:36:32] ppcls INFO: [Train][Epoch 41/60][Avg]MultiLabelLoss: 0.37754, loss: 0.37754
+[2023/10/17 05:36:32] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:36:33] ppcls INFO: [Train][Epoch 42/60][Iter: 0/509]lr(LinearWarmup): 0.00002666, MultiLabelLoss: 0.24383, loss: 0.24383, batch_cost: 0.04157s, reader_cost: 0.00057, ips: 769.85303 samples/s, eta: 0:06:41
+[2023/10/17 05:36:37] ppcls INFO: [Train][Epoch 42/60][Iter: 101/509]lr(LinearWarmup): 0.00002616, MultiLabelLoss: 0.31632, loss: 0.31632, batch_cost: 0.04141s, reader_cost: 0.00012, ips: 772.84500 samples/s, eta: 0:06:36
+[2023/10/17 05:36:41] ppcls INFO: [Train][Epoch 42/60][Iter: 202/509]lr(LinearWarmup): 0.00002567, MultiLabelLoss: 0.34395, loss: 0.34395, batch_cost: 0.04129s, reader_cost: 0.00013, ips: 774.97669 samples/s, eta: 0:06:30
+[2023/10/17 05:36:45] ppcls INFO: [Train][Epoch 42/60][Iter: 303/509]lr(LinearWarmup): 0.00002517, MultiLabelLoss: 0.34766, loss: 0.34766, batch_cost: 0.04105s, reader_cost: 0.00013, ips: 779.61604 samples/s, eta: 0:06:24
+[2023/10/17 05:36:49] ppcls INFO: [Train][Epoch 42/60][Iter: 404/509]lr(LinearWarmup): 0.00002468, MultiLabelLoss: 0.35348, loss: 0.35348, batch_cost: 0.04095s, reader_cost: 0.00012, ips: 781.38809 samples/s, eta: 0:06:19
+[2023/10/17 05:36:53] ppcls INFO: [Train][Epoch 42/60][Iter: 505/509]lr(LinearWarmup): 0.00002419, MultiLabelLoss: 0.35461, loss: 0.35461, batch_cost: 0.04072s, reader_cost: 0.00012, ips: 785.84539 samples/s, eta: 0:06:13
+[2023/10/17 05:36:53] ppcls INFO: [Train][Epoch 42/60][Avg]MultiLabelLoss: 0.35409, loss: 0.35409
+[2023/10/17 05:36:54] ppcls INFO: [Eval][Epoch 42][Iter: 0/1024], batch_cost: 0.25270s, reader_cost: 0.23542, ips: 126.63460 images/sec
+[2023/10/17 05:36:56] ppcls INFO: [Eval][Epoch 42][Iter: 101/1024], batch_cost: 0.01938s, reader_cost: 0.00937, ips: 1650.78655 images/sec
+[2023/10/17 05:36:58] ppcls INFO: [Eval][Epoch 42][Iter: 202/1024], batch_cost: 0.01986s, reader_cost: 0.01004, ips: 1611.68446 images/sec
+[2023/10/17 05:37:00] ppcls INFO: [Eval][Epoch 42][Iter: 303/1024], batch_cost: 0.02017s, reader_cost: 0.01026, ips: 1586.43920 images/sec
+[2023/10/17 05:37:02] ppcls INFO: [Eval][Epoch 42][Iter: 404/1024], batch_cost: 0.02003s, reader_cost: 0.01011, ips: 1597.60049 images/sec
+[2023/10/17 05:37:04] ppcls INFO: [Eval][Epoch 42][Iter: 505/1024], batch_cost: 0.01981s, reader_cost: 0.00970, ips: 1615.41685 images/sec
+[2023/10/17 05:37:07] ppcls INFO: [Eval][Epoch 42][Iter: 606/1024], batch_cost: 0.02132s, reader_cost: 0.01143, ips: 1500.70734 images/sec
+[2023/10/17 05:37:09] ppcls INFO: [Eval][Epoch 42][Iter: 707/1024], batch_cost: 0.02214s, reader_cost: 0.01237, ips: 1445.24591 images/sec
+[2023/10/17 05:37:12] ppcls INFO: [Eval][Epoch 42][Iter: 808/1024], batch_cost: 0.02257s, reader_cost: 0.01285, ips: 1417.69940 images/sec
+[2023/10/17 05:37:15] ppcls INFO: [Eval][Epoch 42][Iter: 909/1024], batch_cost: 0.02313s, reader_cost: 0.01349, ips: 1383.65759 images/sec
+[2023/10/17 05:37:18] ppcls INFO: [Eval][Epoch 42][Iter: 1010/1024], batch_cost: 0.02378s, reader_cost: 0.01420, ips: 1345.57239 images/sec
+[2023/10/17 05:37:18] ppcls INFO: [Eval][Epoch 42][Avg]evalres: ma: 0.60443 label_f1: 0.26552 label_pos_recall: 0.31143 label_neg_recall: 0.89744 instance_f1: 0.67966 instance_acc: 0.52401 instance_prec: 0.70581 instance_recall: 0.65539
+[2023/10/17 05:37:18] ppcls INFO: [Eval][Epoch 42][best metric: 0.6086306326821938]
+[2023/10/17 05:37:18] ppcls INFO: [Eval][Epoch 42][Iter: 0/1024], batch_cost: 0.20702s, reader_cost: 0.19336, ips: 154.57173 images/sec
+[2023/10/17 05:37:20] ppcls INFO: [Eval][Epoch 42][Iter: 101/1024], batch_cost: 0.01993s, reader_cost: 0.00959, ips: 1605.54768 images/sec
+[2023/10/17 05:37:22] ppcls INFO: [Eval][Epoch 42][Iter: 202/1024], batch_cost: 0.02012s, reader_cost: 0.01008, ips: 1590.82376 images/sec
+[2023/10/17 05:37:24] ppcls INFO: [Eval][Epoch 42][Iter: 303/1024], batch_cost: 0.02042s, reader_cost: 0.01046, ips: 1567.19106 images/sec
+[2023/10/17 05:37:26] ppcls INFO: [Eval][Epoch 42][Iter: 404/1024], batch_cost: 0.02021s, reader_cost: 0.01024, ips: 1583.31650 images/sec
+[2023/10/17 05:37:28] ppcls INFO: [Eval][Epoch 42][Iter: 505/1024], batch_cost: 0.02010s, reader_cost: 0.01017, ips: 1592.43566 images/sec
+[2023/10/17 05:37:31] ppcls INFO: [Eval][Epoch 42][Iter: 606/1024], batch_cost: 0.02154s, reader_cost: 0.01183, ips: 1485.26598 images/sec
+[2023/10/17 05:37:34] ppcls INFO: [Eval][Epoch 42][Iter: 707/1024], batch_cost: 0.02237s, reader_cost: 0.01280, ips: 1430.26554 images/sec
+[2023/10/17 05:37:37] ppcls INFO: [Eval][Epoch 42][Iter: 808/1024], batch_cost: 0.02281s, reader_cost: 0.01330, ips: 1402.60503 images/sec
+[2023/10/17 05:37:39] ppcls INFO: [Eval][Epoch 42][Iter: 909/1024], batch_cost: 0.02331s, reader_cost: 0.01381, ips: 1372.91116 images/sec
+[2023/10/17 05:37:42] ppcls INFO: [Eval][Epoch 42][Iter: 1010/1024], batch_cost: 0.02367s, reader_cost: 0.01423, ips: 1351.65887 images/sec
+[2023/10/17 05:37:43] ppcls INFO: [Eval][Epoch 42][Avg]evalres: ma: 0.61404 label_f1: 0.27811 label_pos_recall: 0.32721 label_neg_recall: 0.90087 instance_f1: 0.68828 instance_acc: 0.53517 instance_prec: 0.71218 instance_recall: 0.66594
+[2023/10/17 05:37:43] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/best_model_ema
+[2023/10/17 05:37:43] ppcls INFO: [Eval][Epoch 42][best metric ema: 0.6140417540504042]
+[2023/10/17 05:37:43] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:37:43] ppcls INFO: [Train][Epoch 43/60][Iter: 0/509]lr(LinearWarmup): 0.00002418, MultiLabelLoss: 0.21864, loss: 0.21864, batch_cost: 0.04122s, reader_cost: 0.00059, ips: 776.26282 samples/s, eta: 0:06:17
+[2023/10/17 05:37:47] ppcls INFO: [Train][Epoch 43/60][Iter: 101/509]lr(LinearWarmup): 0.00002369, MultiLabelLoss: 0.31840, loss: 0.31840, batch_cost: 0.04145s, reader_cost: 0.00013, ips: 772.03171 samples/s, eta: 0:06:15
+[2023/10/17 05:37:51] ppcls INFO: [Train][Epoch 43/60][Iter: 202/509]lr(LinearWarmup): 0.00002321, MultiLabelLoss: 0.32075, loss: 0.32075, batch_cost: 0.04115s, reader_cost: 0.00013, ips: 777.58030 samples/s, eta: 0:06:08
+[2023/10/17 05:37:56] ppcls INFO: [Train][Epoch 43/60][Iter: 303/509]lr(LinearWarmup): 0.00002273, MultiLabelLoss: 0.33524, loss: 0.33524, batch_cost: 0.04115s, reader_cost: 0.00013, ips: 777.72907 samples/s, eta: 0:06:04
+[2023/10/17 05:38:00] ppcls INFO: [Train][Epoch 43/60][Iter: 404/509]lr(LinearWarmup): 0.00002226, MultiLabelLoss: 0.34725, loss: 0.34725, batch_cost: 0.04132s, reader_cost: 0.00013, ips: 774.44547 samples/s, eta: 0:06:01
+[2023/10/17 05:38:04] ppcls INFO: [Train][Epoch 43/60][Iter: 505/509]lr(LinearWarmup): 0.00002179, MultiLabelLoss: 0.35347, loss: 0.35347, batch_cost: 0.04125s, reader_cost: 0.00014, ips: 775.85139 samples/s, eta: 0:05:57
+[2023/10/17 05:38:04] ppcls INFO: [Train][Epoch 43/60][Avg]MultiLabelLoss: 0.35245, loss: 0.35245
+[2023/10/17 05:38:04] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:38:05] ppcls INFO: [Train][Epoch 44/60][Iter: 0/509]lr(LinearWarmup): 0.00002177, MultiLabelLoss: 0.36715, loss: 0.36715, batch_cost: 0.04175s, reader_cost: 0.00057, ips: 766.45461 samples/s, eta: 0:06:01
+[2023/10/17 05:38:09] ppcls INFO: [Train][Epoch 44/60][Iter: 101/509]lr(LinearWarmup): 0.00002131, MultiLabelLoss: 0.36464, loss: 0.36464, batch_cost: 0.04073s, reader_cost: 0.00014, ips: 785.73257 samples/s, eta: 0:05:48
+[2023/10/17 05:38:13] ppcls INFO: [Train][Epoch 44/60][Iter: 202/509]lr(LinearWarmup): 0.00002085, MultiLabelLoss: 0.33571, loss: 0.33571, batch_cost: 0.04092s, reader_cost: 0.00014, ips: 781.91995 samples/s, eta: 0:05:45
+[2023/10/17 05:38:17] ppcls INFO: [Train][Epoch 44/60][Iter: 303/509]lr(LinearWarmup): 0.00002039, MultiLabelLoss: 0.35092, loss: 0.35092, batch_cost: 0.04073s, reader_cost: 0.00014, ips: 785.73684 samples/s, eta: 0:05:40
+[2023/10/17 05:38:21] ppcls INFO: [Train][Epoch 44/60][Iter: 404/509]lr(LinearWarmup): 0.00001993, MultiLabelLoss: 0.34099, loss: 0.34099, batch_cost: 0.04081s, reader_cost: 0.00014, ips: 784.05976 samples/s, eta: 0:05:36
+[2023/10/17 05:38:25] ppcls INFO: [Train][Epoch 44/60][Iter: 505/509]lr(LinearWarmup): 0.00001948, MultiLabelLoss: 0.34003, loss: 0.34003, batch_cost: 0.04081s, reader_cost: 0.00014, ips: 784.21275 samples/s, eta: 0:05:32
+[2023/10/17 05:38:25] ppcls INFO: [Train][Epoch 44/60][Avg]MultiLabelLoss: 0.33979, loss: 0.33979
+[2023/10/17 05:38:25] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:38:26] ppcls INFO: [Train][Epoch 45/60][Iter: 0/509]lr(LinearWarmup): 0.00001946, MultiLabelLoss: 0.24314, loss: 0.24314, batch_cost: 0.04130s, reader_cost: 0.00056, ips: 774.83516 samples/s, eta: 0:05:36
+[2023/10/17 05:38:30] ppcls INFO: [Train][Epoch 45/60][Iter: 101/509]lr(LinearWarmup): 0.00001902, MultiLabelLoss: 0.33119, loss: 0.33119, batch_cost: 0.04064s, reader_cost: 0.00014, ips: 787.37528 samples/s, eta: 0:05:26
+[2023/10/17 05:38:34] ppcls INFO: [Train][Epoch 45/60][Iter: 202/509]lr(LinearWarmup): 0.00001857, MultiLabelLoss: 0.32735, loss: 0.32735, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.11008 samples/s, eta: 0:05:27
+[2023/10/17 05:38:38] ppcls INFO: [Train][Epoch 45/60][Iter: 303/509]lr(LinearWarmup): 0.00001813, MultiLabelLoss: 0.33055, loss: 0.33055, batch_cost: 0.04125s, reader_cost: 0.00013, ips: 775.75431 samples/s, eta: 0:05:23
+[2023/10/17 05:38:43] ppcls INFO: [Train][Epoch 45/60][Iter: 404/509]lr(LinearWarmup): 0.00001770, MultiLabelLoss: 0.33352, loss: 0.33352, batch_cost: 0.04139s, reader_cost: 0.00013, ips: 773.12674 samples/s, eta: 0:05:20
+[2023/10/17 05:38:47] ppcls INFO: [Train][Epoch 45/60][Iter: 505/509]lr(LinearWarmup): 0.00001727, MultiLabelLoss: 0.33718, loss: 0.33718, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.12164 samples/s, eta: 0:05:15
+[2023/10/17 05:38:47] ppcls INFO: [Train][Epoch 45/60][Avg]MultiLabelLoss: 0.33673, loss: 0.33673
+[2023/10/17 05:38:47] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:38:47] ppcls INFO: [Train][Epoch 46/60][Iter: 0/509]lr(LinearWarmup): 0.00001725, MultiLabelLoss: 0.25182, loss: 0.25182, batch_cost: 0.04174s, reader_cost: 0.00055, ips: 766.70351 samples/s, eta: 0:05:18
+[2023/10/17 05:38:51] ppcls INFO: [Train][Epoch 46/60][Iter: 101/509]lr(LinearWarmup): 0.00001683, MultiLabelLoss: 0.28486, loss: 0.28486, batch_cost: 0.04062s, reader_cost: 0.00013, ips: 787.85858 samples/s, eta: 0:05:06
+[2023/10/17 05:38:55] ppcls INFO: [Train][Epoch 46/60][Iter: 202/509]lr(LinearWarmup): 0.00001640, MultiLabelLoss: 0.29938, loss: 0.29938, batch_cost: 0.04091s, reader_cost: 0.00013, ips: 782.17552 samples/s, eta: 0:05:04
+[2023/10/17 05:39:00] ppcls INFO: [Train][Epoch 46/60][Iter: 303/509]lr(LinearWarmup): 0.00001599, MultiLabelLoss: 0.31498, loss: 0.31498, batch_cost: 0.04093s, reader_cost: 0.00014, ips: 781.82204 samples/s, eta: 0:05:00
+[2023/10/17 05:39:04] ppcls INFO: [Train][Epoch 46/60][Iter: 404/509]lr(LinearWarmup): 0.00001557, MultiLabelLoss: 0.30510, loss: 0.30510, batch_cost: 0.04119s, reader_cost: 0.00013, ips: 776.92616 samples/s, eta: 0:04:57
+[2023/10/17 05:39:08] ppcls INFO: [Train][Epoch 46/60][Iter: 505/509]lr(LinearWarmup): 0.00001517, MultiLabelLoss: 0.30833, loss: 0.30833, batch_cost: 0.04117s, reader_cost: 0.00014, ips: 777.33313 samples/s, eta: 0:04:53
+[2023/10/17 05:39:08] ppcls INFO: [Train][Epoch 46/60][Avg]MultiLabelLoss: 0.30813, loss: 0.30813
+[2023/10/17 05:39:08] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:39:09] ppcls INFO: [Train][Epoch 47/60][Iter: 0/509]lr(LinearWarmup): 0.00001515, MultiLabelLoss: 0.15023, loss: 0.15023, batch_cost: 0.04171s, reader_cost: 0.00063, ips: 767.21435 samples/s, eta: 0:04:57
+[2023/10/17 05:39:13] ppcls INFO: [Train][Epoch 47/60][Iter: 101/509]lr(LinearWarmup): 0.00001474, MultiLabelLoss: 0.27757, loss: 0.27757, batch_cost: 0.04140s, reader_cost: 0.00013, ips: 773.00473 samples/s, eta: 0:04:50
+[2023/10/17 05:39:17] ppcls INFO: [Train][Epoch 47/60][Iter: 202/509]lr(LinearWarmup): 0.00001435, MultiLabelLoss: 0.28902, loss: 0.28902, batch_cost: 0.04149s, reader_cost: 0.00014, ips: 771.20394 samples/s, eta: 0:04:47
+[2023/10/17 05:39:21] ppcls INFO: [Train][Epoch 47/60][Iter: 303/509]lr(LinearWarmup): 0.00001395, MultiLabelLoss: 0.29251, loss: 0.29251, batch_cost: 0.04139s, reader_cost: 0.00013, ips: 773.09940 samples/s, eta: 0:04:42
+[2023/10/17 05:39:25] ppcls INFO: [Train][Epoch 47/60][Iter: 404/509]lr(LinearWarmup): 0.00001356, MultiLabelLoss: 0.29687, loss: 0.29687, batch_cost: 0.04139s, reader_cost: 0.00013, ips: 773.12842 samples/s, eta: 0:04:38
+[2023/10/17 05:39:30] ppcls INFO: [Train][Epoch 47/60][Iter: 505/509]lr(LinearWarmup): 0.00001317, MultiLabelLoss: 0.29876, loss: 0.29876, batch_cost: 0.04145s, reader_cost: 0.00013, ips: 771.96857 samples/s, eta: 0:04:34
+[2023/10/17 05:39:30] ppcls INFO: [Train][Epoch 47/60][Avg]MultiLabelLoss: 0.29850, loss: 0.29850
+[2023/10/17 05:39:30] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:39:30] ppcls INFO: [Train][Epoch 48/60][Iter: 0/509]lr(LinearWarmup): 0.00001316, MultiLabelLoss: 0.21792, loss: 0.21792, batch_cost: 0.04203s, reader_cost: 0.00069, ips: 761.39232 samples/s, eta: 0:04:38
+[2023/10/17 05:39:34] ppcls INFO: [Train][Epoch 48/60][Iter: 101/509]lr(LinearWarmup): 0.00001278, MultiLabelLoss: 0.29065, loss: 0.29065, batch_cost: 0.04099s, reader_cost: 0.00014, ips: 780.67595 samples/s, eta: 0:04:27
+[2023/10/17 05:39:39] ppcls INFO: [Train][Epoch 48/60][Iter: 202/509]lr(LinearWarmup): 0.00001240, MultiLabelLoss: 0.28928, loss: 0.28928, batch_cost: 0.04125s, reader_cost: 0.00013, ips: 775.69607 samples/s, eta: 0:04:24
+[2023/10/17 05:39:43] ppcls INFO: [Train][Epoch 48/60][Iter: 303/509]lr(LinearWarmup): 0.00001203, MultiLabelLoss: 0.29613, loss: 0.29613, batch_cost: 0.04141s, reader_cost: 0.00013, ips: 772.83323 samples/s, eta: 0:04:21
+[2023/10/17 05:39:47] ppcls INFO: [Train][Epoch 48/60][Iter: 404/509]lr(LinearWarmup): 0.00001166, MultiLabelLoss: 0.30489, loss: 0.30489, batch_cost: 0.04148s, reader_cost: 0.00013, ips: 771.42612 samples/s, eta: 0:04:17
+[2023/10/17 05:39:51] ppcls INFO: [Train][Epoch 48/60][Iter: 505/509]lr(LinearWarmup): 0.00001130, MultiLabelLoss: 0.30095, loss: 0.30095, batch_cost: 0.04140s, reader_cost: 0.00013, ips: 772.99840 samples/s, eta: 0:04:13
+[2023/10/17 05:39:51] ppcls INFO: [Train][Epoch 48/60][Avg]MultiLabelLoss: 0.30034, loss: 0.30034
+[2023/10/17 05:39:52] ppcls INFO: [Eval][Epoch 48][Iter: 0/1024], batch_cost: 0.21906s, reader_cost: 0.20045, ips: 146.07906 images/sec
+[2023/10/17 05:39:54] ppcls INFO: [Eval][Epoch 48][Iter: 101/1024], batch_cost: 0.02051s, reader_cost: 0.01115, ips: 1560.24426 images/sec
+[2023/10/17 05:39:56] ppcls INFO: [Eval][Epoch 48][Iter: 202/1024], batch_cost: 0.02027s, reader_cost: 0.01069, ips: 1578.47827 images/sec
+[2023/10/17 05:39:58] ppcls INFO: [Eval][Epoch 48][Iter: 303/1024], batch_cost: 0.02025s, reader_cost: 0.01055, ips: 1580.26503 images/sec
+[2023/10/17 05:40:00] ppcls INFO: [Eval][Epoch 48][Iter: 404/1024], batch_cost: 0.02007s, reader_cost: 0.01028, ips: 1594.35161 images/sec
+[2023/10/17 05:40:02] ppcls INFO: [Eval][Epoch 48][Iter: 505/1024], batch_cost: 0.01996s, reader_cost: 0.01014, ips: 1603.28566 images/sec
+[2023/10/17 05:40:04] ppcls INFO: [Eval][Epoch 48][Iter: 606/1024], batch_cost: 0.02132s, reader_cost: 0.01167, ips: 1500.63783 images/sec
+[2023/10/17 05:40:07] ppcls INFO: [Eval][Epoch 48][Iter: 707/1024], batch_cost: 0.02219s, reader_cost: 0.01261, ips: 1442.25278 images/sec
+[2023/10/17 05:40:10] ppcls INFO: [Eval][Epoch 48][Iter: 808/1024], batch_cost: 0.02254s, reader_cost: 0.01300, ips: 1419.74518 images/sec
+[2023/10/17 05:40:13] ppcls INFO: [Eval][Epoch 48][Iter: 909/1024], batch_cost: 0.02316s, reader_cost: 0.01366, ips: 1381.92991 images/sec
+[2023/10/17 05:40:15] ppcls INFO: [Eval][Epoch 48][Iter: 1010/1024], batch_cost: 0.02352s, reader_cost: 0.01404, ips: 1360.64849 images/sec
+[2023/10/17 05:40:16] ppcls INFO: [Eval][Epoch 48][Avg]evalres: ma: 0.60499 label_f1: 0.26315 label_pos_recall: 0.31315 label_neg_recall: 0.89683 instance_f1: 0.67092 instance_acc: 0.51353 instance_prec: 0.69630 instance_recall: 0.64732
+[2023/10/17 05:40:16] ppcls INFO: [Eval][Epoch 48][best metric: 0.6086306326821938]
+[2023/10/17 05:40:16] ppcls INFO: [Eval][Epoch 48][Iter: 0/1024], batch_cost: 0.21369s, reader_cost: 0.19788, ips: 149.75111 images/sec
+[2023/10/17 05:40:18] ppcls INFO: [Eval][Epoch 48][Iter: 101/1024], batch_cost: 0.02070s, reader_cost: 0.01111, ips: 1545.88546 images/sec
+[2023/10/17 05:40:20] ppcls INFO: [Eval][Epoch 48][Iter: 202/1024], batch_cost: 0.02063s, reader_cost: 0.01097, ips: 1551.18768 images/sec
+[2023/10/17 05:40:22] ppcls INFO: [Eval][Epoch 48][Iter: 303/1024], batch_cost: 0.02062s, reader_cost: 0.01099, ips: 1551.79157 images/sec
+[2023/10/17 05:40:24] ppcls INFO: [Eval][Epoch 48][Iter: 404/1024], batch_cost: 0.02047s, reader_cost: 0.01074, ips: 1563.16459 images/sec
+[2023/10/17 05:40:26] ppcls INFO: [Eval][Epoch 48][Iter: 505/1024], batch_cost: 0.02038s, reader_cost: 0.01068, ips: 1569.86000 images/sec
+[2023/10/17 05:40:29] ppcls INFO: [Eval][Epoch 48][Iter: 606/1024], batch_cost: 0.02187s, reader_cost: 0.01232, ips: 1463.00343 images/sec
+[2023/10/17 05:40:32] ppcls INFO: [Eval][Epoch 48][Iter: 707/1024], batch_cost: 0.02247s, reader_cost: 0.01296, ips: 1424.07017 images/sec
+[2023/10/17 05:40:34] ppcls INFO: [Eval][Epoch 48][Iter: 808/1024], batch_cost: 0.02292s, reader_cost: 0.01347, ips: 1396.27704 images/sec
+[2023/10/17 05:40:37] ppcls INFO: [Eval][Epoch 48][Iter: 909/1024], batch_cost: 0.02345s, reader_cost: 0.01407, ips: 1364.50011 images/sec
+[2023/10/17 05:40:40] ppcls INFO: [Eval][Epoch 48][Iter: 1010/1024], batch_cost: 0.02377s, reader_cost: 0.01445, ips: 1346.34897 images/sec
+[2023/10/17 05:40:40] ppcls INFO: [Eval][Epoch 48][Avg]evalres: ma: 0.61398 label_f1: 0.27573 label_pos_recall: 0.32814 label_neg_recall: 0.89981 instance_f1: 0.68543 instance_acc: 0.53168 instance_prec: 0.70758 instance_recall: 0.66463
+[2023/10/17 05:40:40] ppcls INFO: [Eval][Epoch 48][best metric ema: 0.6140417540504042]
+[2023/10/17 05:40:40] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:40:41] ppcls INFO: [Train][Epoch 49/60][Iter: 0/509]lr(LinearWarmup): 0.00001129, MultiLabelLoss: 0.16849, loss: 0.16849, batch_cost: 0.04193s, reader_cost: 0.00060, ips: 763.19444 samples/s, eta: 0:04:16
+[2023/10/17 05:40:45] ppcls INFO: [Train][Epoch 49/60][Iter: 101/509]lr(LinearWarmup): 0.00001093, MultiLabelLoss: 0.31077, loss: 0.31077, batch_cost: 0.04349s, reader_cost: 0.00014, ips: 735.80700 samples/s, eta: 0:04:21
+[2023/10/17 05:40:49] ppcls INFO: [Train][Epoch 49/60][Iter: 202/509]lr(LinearWarmup): 0.00001058, MultiLabelLoss: 0.29711, loss: 0.29711, batch_cost: 0.04190s, reader_cost: 0.00013, ips: 763.69582 samples/s, eta: 0:04:07
+[2023/10/17 05:40:53] ppcls INFO: [Train][Epoch 49/60][Iter: 303/509]lr(LinearWarmup): 0.00001024, MultiLabelLoss: 0.28245, loss: 0.28245, batch_cost: 0.04161s, reader_cost: 0.00013, ips: 768.99519 samples/s, eta: 0:04:01
+[2023/10/17 05:40:58] ppcls INFO: [Train][Epoch 49/60][Iter: 404/509]lr(LinearWarmup): 0.00000989, MultiLabelLoss: 0.27693, loss: 0.27693, batch_cost: 0.04161s, reader_cost: 0.00013, ips: 769.11128 samples/s, eta: 0:03:57
+[2023/10/17 05:41:02] ppcls INFO: [Train][Epoch 49/60][Iter: 505/509]lr(LinearWarmup): 0.00000956, MultiLabelLoss: 0.27577, loss: 0.27577, batch_cost: 0.04146s, reader_cost: 0.00013, ips: 771.90457 samples/s, eta: 0:03:52
+[2023/10/17 05:41:02] ppcls INFO: [Train][Epoch 49/60][Avg]MultiLabelLoss: 0.27533, loss: 0.27533
+[2023/10/17 05:41:02] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:41:02] ppcls INFO: [Train][Epoch 50/60][Iter: 0/509]lr(LinearWarmup): 0.00000955, MultiLabelLoss: 0.32728, loss: 0.32728, batch_cost: 0.04200s, reader_cost: 0.00061, ips: 761.91318 samples/s, eta: 0:03:55
+[2023/10/17 05:41:07] ppcls INFO: [Train][Epoch 50/60][Iter: 101/509]lr(LinearWarmup): 0.00000922, MultiLabelLoss: 0.29799, loss: 0.29799, batch_cost: 0.04152s, reader_cost: 0.00013, ips: 770.70350 samples/s, eta: 0:03:48
+[2023/10/17 05:41:11] ppcls INFO: [Train][Epoch 50/60][Iter: 202/509]lr(LinearWarmup): 0.00000889, MultiLabelLoss: 0.29580, loss: 0.29580, batch_cost: 0.04119s, reader_cost: 0.00013, ips: 776.81358 samples/s, eta: 0:03:42
+[2023/10/17 05:41:15] ppcls INFO: [Train][Epoch 50/60][Iter: 303/509]lr(LinearWarmup): 0.00000857, MultiLabelLoss: 0.29044, loss: 0.29044, batch_cost: 0.04136s, reader_cost: 0.00013, ips: 773.71697 samples/s, eta: 0:03:39
+[2023/10/17 05:41:19] ppcls INFO: [Train][Epoch 50/60][Iter: 404/509]lr(LinearWarmup): 0.00000826, MultiLabelLoss: 0.29168, loss: 0.29168, batch_cost: 0.04141s, reader_cost: 0.00013, ips: 772.73468 samples/s, eta: 0:03:35
+[2023/10/17 05:41:23] ppcls INFO: [Train][Epoch 50/60][Iter: 505/509]lr(LinearWarmup): 0.00000795, MultiLabelLoss: 0.29504, loss: 0.29504, batch_cost: 0.04143s, reader_cost: 0.00013, ips: 772.41792 samples/s, eta: 0:03:31
+[2023/10/17 05:41:23] ppcls INFO: [Train][Epoch 50/60][Avg]MultiLabelLoss: 0.29441, loss: 0.29441
+[2023/10/17 05:41:24] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:41:24] ppcls INFO: [Train][Epoch 51/60][Iter: 0/509]lr(LinearWarmup): 0.00000793, MultiLabelLoss: 0.11659, loss: 0.11659, batch_cost: 0.04197s, reader_cost: 0.00062, ips: 762.38966 samples/s, eta: 0:03:33
+[2023/10/17 05:41:28] ppcls INFO: [Train][Epoch 51/60][Iter: 101/509]lr(LinearWarmup): 0.00000763, MultiLabelLoss: 0.27759, loss: 0.27759, batch_cost: 0.04190s, reader_cost: 0.00013, ips: 763.81226 samples/s, eta: 0:03:29
+[2023/10/17 05:41:32] ppcls INFO: [Train][Epoch 51/60][Iter: 202/509]lr(LinearWarmup): 0.00000733, MultiLabelLoss: 0.28345, loss: 0.28345, batch_cost: 0.04138s, reader_cost: 0.00013, ips: 773.33292 samples/s, eta: 0:03:22
+[2023/10/17 05:41:36] ppcls INFO: [Train][Epoch 51/60][Iter: 303/509]lr(LinearWarmup): 0.00000704, MultiLabelLoss: 0.28494, loss: 0.28494, batch_cost: 0.04118s, reader_cost: 0.00013, ips: 777.08181 samples/s, eta: 0:03:17
+[2023/10/17 05:41:41] ppcls INFO: [Train][Epoch 51/60][Iter: 404/509]lr(LinearWarmup): 0.00000675, MultiLabelLoss: 0.28016, loss: 0.28016, batch_cost: 0.04116s, reader_cost: 0.00013, ips: 777.43242 samples/s, eta: 0:03:12
+[2023/10/17 05:41:45] ppcls INFO: [Train][Epoch 51/60][Iter: 505/509]lr(LinearWarmup): 0.00000647, MultiLabelLoss: 0.27802, loss: 0.27802, batch_cost: 0.04109s, reader_cost: 0.00013, ips: 778.80694 samples/s, eta: 0:03:08
+[2023/10/17 05:41:45] ppcls INFO: [Train][Epoch 51/60][Avg]MultiLabelLoss: 0.27709, loss: 0.27709
+[2023/10/17 05:41:45] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:41:45] ppcls INFO: [Train][Epoch 52/60][Iter: 0/509]lr(LinearWarmup): 0.00000646, MultiLabelLoss: 0.15478, loss: 0.15478, batch_cost: 0.04157s, reader_cost: 0.00055, ips: 769.76273 samples/s, eta: 0:03:10
+[2023/10/17 05:41:50] ppcls INFO: [Train][Epoch 52/60][Iter: 101/509]lr(LinearWarmup): 0.00000618, MultiLabelLoss: 0.26006, loss: 0.26006, batch_cost: 0.04179s, reader_cost: 0.00013, ips: 765.66473 samples/s, eta: 0:03:07
+[2023/10/17 05:41:54] ppcls INFO: [Train][Epoch 52/60][Iter: 202/509]lr(LinearWarmup): 0.00000591, MultiLabelLoss: 0.26164, loss: 0.26164, batch_cost: 0.04151s, reader_cost: 0.00013, ips: 770.97305 samples/s, eta: 0:03:01
+[2023/10/17 05:41:58] ppcls INFO: [Train][Epoch 52/60][Iter: 303/509]lr(LinearWarmup): 0.00000565, MultiLabelLoss: 0.26399, loss: 0.26399, batch_cost: 0.04143s, reader_cost: 0.00013, ips: 772.36956 samples/s, eta: 0:02:57
+[2023/10/17 05:42:02] ppcls INFO: [Train][Epoch 52/60][Iter: 404/509]lr(LinearWarmup): 0.00000539, MultiLabelLoss: 0.27006, loss: 0.27006, batch_cost: 0.04143s, reader_cost: 0.00013, ips: 772.35643 samples/s, eta: 0:02:53
+[2023/10/17 05:42:06] ppcls INFO: [Train][Epoch 52/60][Iter: 505/509]lr(LinearWarmup): 0.00000514, MultiLabelLoss: 0.27037, loss: 0.27037, batch_cost: 0.04142s, reader_cost: 0.00013, ips: 772.48282 samples/s, eta: 0:02:48
+[2023/10/17 05:42:06] ppcls INFO: [Train][Epoch 52/60][Avg]MultiLabelLoss: 0.27066, loss: 0.27066
+[2023/10/17 05:42:07] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:42:07] ppcls INFO: [Train][Epoch 53/60][Iter: 0/509]lr(LinearWarmup): 0.00000513, MultiLabelLoss: 0.15164, loss: 0.15164, batch_cost: 0.04198s, reader_cost: 0.00062, ips: 762.32432 samples/s, eta: 0:02:50
+[2023/10/17 05:42:11] ppcls INFO: [Train][Epoch 53/60][Iter: 101/509]lr(LinearWarmup): 0.00000488, MultiLabelLoss: 0.23820, loss: 0.23820, batch_cost: 0.04143s, reader_cost: 0.00012, ips: 772.33412 samples/s, eta: 0:02:44
+[2023/10/17 05:42:15] ppcls INFO: [Train][Epoch 53/60][Iter: 202/509]lr(LinearWarmup): 0.00000464, MultiLabelLoss: 0.26608, loss: 0.26608, batch_cost: 0.04097s, reader_cost: 0.00013, ips: 781.04324 samples/s, eta: 0:02:38
+[2023/10/17 05:42:19] ppcls INFO: [Train][Epoch 53/60][Iter: 303/509]lr(LinearWarmup): 0.00000440, MultiLabelLoss: 0.26131, loss: 0.26131, batch_cost: 0.04128s, reader_cost: 0.00013, ips: 775.26512 samples/s, eta: 0:02:35
+[2023/10/17 05:42:24] ppcls INFO: [Train][Epoch 53/60][Iter: 404/509]lr(LinearWarmup): 0.00000417, MultiLabelLoss: 0.26312, loss: 0.26312, batch_cost: 0.04129s, reader_cost: 0.00013, ips: 775.00286 samples/s, eta: 0:02:31
+[2023/10/17 05:42:28] ppcls INFO: [Train][Epoch 53/60][Iter: 505/509]lr(LinearWarmup): 0.00000395, MultiLabelLoss: 0.26144, loss: 0.26144, batch_cost: 0.04125s, reader_cost: 0.00013, ips: 775.84816 samples/s, eta: 0:02:27
+[2023/10/17 05:42:28] ppcls INFO: [Train][Epoch 53/60][Avg]MultiLabelLoss: 0.26159, loss: 0.26159
+[2023/10/17 05:42:28] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:42:28] ppcls INFO: [Train][Epoch 54/60][Iter: 0/509]lr(LinearWarmup): 0.00000394, MultiLabelLoss: 0.15483, loss: 0.15483, batch_cost: 0.04175s, reader_cost: 0.00062, ips: 766.47005 samples/s, eta: 0:02:28
+[2023/10/17 05:42:33] ppcls INFO: [Train][Epoch 54/60][Iter: 101/509]lr(LinearWarmup): 0.00000372, MultiLabelLoss: 0.27765, loss: 0.27765, batch_cost: 0.04158s, reader_cost: 0.00012, ips: 769.55076 samples/s, eta: 0:02:23
+[2023/10/17 05:42:37] ppcls INFO: [Train][Epoch 54/60][Iter: 202/509]lr(LinearWarmup): 0.00000351, MultiLabelLoss: 0.26359, loss: 0.26359, batch_cost: 0.04133s, reader_cost: 0.00013, ips: 774.20943 samples/s, eta: 0:02:18
+[2023/10/17 05:42:41] ppcls INFO: [Train][Epoch 54/60][Iter: 303/509]lr(LinearWarmup): 0.00000331, MultiLabelLoss: 0.25937, loss: 0.25937, batch_cost: 0.04140s, reader_cost: 0.00013, ips: 772.95546 samples/s, eta: 0:02:14
+[2023/10/17 05:42:45] ppcls INFO: [Train][Epoch 54/60][Iter: 404/509]lr(LinearWarmup): 0.00000311, MultiLabelLoss: 0.25805, loss: 0.25805, batch_cost: 0.04134s, reader_cost: 0.00013, ips: 774.04861 samples/s, eta: 0:02:10
+[2023/10/17 05:42:49] ppcls INFO: [Train][Epoch 54/60][Iter: 505/509]lr(LinearWarmup): 0.00000291, MultiLabelLoss: 0.26077, loss: 0.26077, batch_cost: 0.04138s, reader_cost: 0.00013, ips: 773.29741 samples/s, eta: 0:02:06
+[2023/10/17 05:42:50] ppcls INFO: [Train][Epoch 54/60][Avg]MultiLabelLoss: 0.26035, loss: 0.26035
+[2023/10/17 05:42:50] ppcls INFO: [Eval][Epoch 54][Iter: 0/1024], batch_cost: 0.23854s, reader_cost: 0.22265, ips: 134.14676 images/sec
+[2023/10/17 05:42:52] ppcls INFO: [Eval][Epoch 54][Iter: 101/1024], batch_cost: 0.01955s, reader_cost: 0.00944, ips: 1636.77913 images/sec
+[2023/10/17 05:42:54] ppcls INFO: [Eval][Epoch 54][Iter: 202/1024], batch_cost: 0.01973s, reader_cost: 0.00950, ips: 1621.68590 images/sec
+[2023/10/17 05:42:56] ppcls INFO: [Eval][Epoch 54][Iter: 303/1024], batch_cost: 0.01997s, reader_cost: 0.00983, ips: 1602.58073 images/sec
+[2023/10/17 05:42:58] ppcls INFO: [Eval][Epoch 54][Iter: 404/1024], batch_cost: 0.01994s, reader_cost: 0.00989, ips: 1604.69240 images/sec
+[2023/10/17 05:43:00] ppcls INFO: [Eval][Epoch 54][Iter: 505/1024], batch_cost: 0.02000s, reader_cost: 0.00999, ips: 1600.06366 images/sec
+[2023/10/17 05:43:03] ppcls INFO: [Eval][Epoch 54][Iter: 606/1024], batch_cost: 0.02148s, reader_cost: 0.01171, ips: 1489.90330 images/sec
+[2023/10/17 05:43:06] ppcls INFO: [Eval][Epoch 54][Iter: 707/1024], batch_cost: 0.02235s, reader_cost: 0.01272, ips: 1431.55346 images/sec
+[2023/10/17 05:43:08] ppcls INFO: [Eval][Epoch 54][Iter: 808/1024], batch_cost: 0.02270s, reader_cost: 0.01309, ips: 1409.79070 images/sec
+[2023/10/17 05:43:11] ppcls INFO: [Eval][Epoch 54][Iter: 909/1024], batch_cost: 0.02341s, reader_cost: 0.01386, ips: 1366.94110 images/sec
+[2023/10/17 05:43:14] ppcls INFO: [Eval][Epoch 54][Iter: 1010/1024], batch_cost: 0.02370s, reader_cost: 0.01418, ips: 1350.45600 images/sec
+[2023/10/17 05:43:14] ppcls INFO: [Eval][Epoch 54][Avg]evalres: ma: 0.60405 label_f1: 0.26381 label_pos_recall: 0.31230 label_neg_recall: 0.89580 instance_f1: 0.67500 instance_acc: 0.51854 instance_prec: 0.69706 instance_recall: 0.65430
+[2023/10/17 05:43:14] ppcls INFO: [Eval][Epoch 54][best metric: 0.6086306326821938]
+[2023/10/17 05:43:14] ppcls INFO: [Eval][Epoch 54][Iter: 0/1024], batch_cost: 0.24291s, reader_cost: 0.22333, ips: 131.73789 images/sec
+[2023/10/17 05:43:16] ppcls INFO: [Eval][Epoch 54][Iter: 101/1024], batch_cost: 0.01894s, reader_cost: 0.00816, ips: 1689.46205 images/sec
+[2023/10/17 05:43:18] ppcls INFO: [Eval][Epoch 54][Iter: 202/1024], batch_cost: 0.01947s, reader_cost: 0.00920, ips: 1643.41022 images/sec
+[2023/10/17 05:43:20] ppcls INFO: [Eval][Epoch 54][Iter: 303/1024], batch_cost: 0.01974s, reader_cost: 0.00963, ips: 1621.26373 images/sec
+[2023/10/17 05:43:22] ppcls INFO: [Eval][Epoch 54][Iter: 404/1024], batch_cost: 0.01989s, reader_cost: 0.00996, ips: 1609.11459 images/sec
+[2023/10/17 05:43:24] ppcls INFO: [Eval][Epoch 54][Iter: 505/1024], batch_cost: 0.01987s, reader_cost: 0.00999, ips: 1610.14951 images/sec
+[2023/10/17 05:43:27] ppcls INFO: [Eval][Epoch 54][Iter: 606/1024], batch_cost: 0.02140s, reader_cost: 0.01162, ips: 1495.18788 images/sec
+[2023/10/17 05:43:30] ppcls INFO: [Eval][Epoch 54][Iter: 707/1024], batch_cost: 0.02217s, reader_cost: 0.01253, ips: 1443.19882 images/sec
+[2023/10/17 05:43:33] ppcls INFO: [Eval][Epoch 54][Iter: 808/1024], batch_cost: 0.02262s, reader_cost: 0.01301, ips: 1414.97591 images/sec
+[2023/10/17 05:43:36] ppcls INFO: [Eval][Epoch 54][Iter: 909/1024], batch_cost: 0.02334s, reader_cost: 0.01380, ips: 1370.83321 images/sec
+[2023/10/17 05:43:38] ppcls INFO: [Eval][Epoch 54][Iter: 1010/1024], batch_cost: 0.02369s, reader_cost: 0.01421, ips: 1350.86759 images/sec
+[2023/10/17 05:43:39] ppcls INFO: [Eval][Epoch 54][Avg]evalres: ma: 0.61276 label_f1: 0.27323 label_pos_recall: 0.32638 label_neg_recall: 0.89913 instance_f1: 0.68344 instance_acc: 0.52908 instance_prec: 0.70519 instance_recall: 0.66299
+[2023/10/17 05:43:39] ppcls INFO: [Eval][Epoch 54][best metric ema: 0.6140417540504042]
+[2023/10/17 05:43:39] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:43:39] ppcls INFO: [Train][Epoch 55/60][Iter: 0/509]lr(LinearWarmup): 0.00000291, MultiLabelLoss: 0.15911, loss: 0.15911, batch_cost: 0.04186s, reader_cost: 0.00059, ips: 764.43935 samples/s, eta: 0:02:07
+[2023/10/17 05:43:43] ppcls INFO: [Train][Epoch 55/60][Iter: 101/509]lr(LinearWarmup): 0.00000272, MultiLabelLoss: 0.24376, loss: 0.24376, batch_cost: 0.04171s, reader_cost: 0.00013, ips: 767.26065 samples/s, eta: 0:02:03
+[2023/10/17 05:43:47] ppcls INFO: [Train][Epoch 55/60][Iter: 202/509]lr(LinearWarmup): 0.00000254, MultiLabelLoss: 0.25216, loss: 0.25216, batch_cost: 0.04100s, reader_cost: 0.00013, ips: 780.52363 samples/s, eta: 0:01:56
+[2023/10/17 05:43:52] ppcls INFO: [Train][Epoch 55/60][Iter: 303/509]lr(LinearWarmup): 0.00000236, MultiLabelLoss: 0.25329, loss: 0.25329, batch_cost: 0.04091s, reader_cost: 0.00013, ips: 782.28751 samples/s, eta: 0:01:52
+[2023/10/17 05:43:56] ppcls INFO: [Train][Epoch 55/60][Iter: 404/509]lr(LinearWarmup): 0.00000219, MultiLabelLoss: 0.25376, loss: 0.25376, batch_cost: 0.04088s, reader_cost: 0.00013, ips: 782.77988 samples/s, eta: 0:01:48
+[2023/10/17 05:44:00] ppcls INFO: [Train][Epoch 55/60][Iter: 505/509]lr(LinearWarmup): 0.00000203, MultiLabelLoss: 0.25237, loss: 0.25237, batch_cost: 0.04088s, reader_cost: 0.00013, ips: 782.85758 samples/s, eta: 0:01:44
+[2023/10/17 05:44:00] ppcls INFO: [Train][Epoch 55/60][Avg]MultiLabelLoss: 0.25226, loss: 0.25226
+[2023/10/17 05:44:00] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:44:00] ppcls INFO: [Train][Epoch 56/60][Iter: 0/509]lr(LinearWarmup): 0.00000202, MultiLabelLoss: 0.13618, loss: 0.13618, batch_cost: 0.04139s, reader_cost: 0.00058, ips: 773.05521 samples/s, eta: 0:01:45
+[2023/10/17 05:44:05] ppcls INFO: [Train][Epoch 56/60][Iter: 101/509]lr(LinearWarmup): 0.00000187, MultiLabelLoss: 0.24752, loss: 0.24752, batch_cost: 0.04102s, reader_cost: 0.00013, ips: 780.01654 samples/s, eta: 0:01:40
+[2023/10/17 05:44:09] ppcls INFO: [Train][Epoch 56/60][Iter: 202/509]lr(LinearWarmup): 0.00000172, MultiLabelLoss: 0.25377, loss: 0.25377, batch_cost: 0.04119s, reader_cost: 0.00012, ips: 776.84716 samples/s, eta: 0:01:36
+[2023/10/17 05:44:13] ppcls INFO: [Train][Epoch 56/60][Iter: 303/509]lr(LinearWarmup): 0.00000157, MultiLabelLoss: 0.24916, loss: 0.24916, batch_cost: 0.04128s, reader_cost: 0.00012, ips: 775.12720 samples/s, eta: 0:01:32
+[2023/10/17 05:44:17] ppcls INFO: [Train][Epoch 56/60][Iter: 404/509]lr(LinearWarmup): 0.00000143, MultiLabelLoss: 0.25017, loss: 0.25017, batch_cost: 0.04123s, reader_cost: 0.00013, ips: 776.09795 samples/s, eta: 0:01:28
+[2023/10/17 05:44:21] ppcls INFO: [Train][Epoch 56/60][Iter: 505/509]lr(LinearWarmup): 0.00000130, MultiLabelLoss: 0.24699, loss: 0.24699, batch_cost: 0.04108s, reader_cost: 0.00013, ips: 778.95736 samples/s, eta: 0:01:23
+[2023/10/17 05:44:21] ppcls INFO: [Train][Epoch 56/60][Avg]MultiLabelLoss: 0.24696, loss: 0.24696
+[2023/10/17 05:44:22] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:44:22] ppcls INFO: [Train][Epoch 57/60][Iter: 0/509]lr(LinearWarmup): 0.00000130, MultiLabelLoss: 0.12190, loss: 0.12190, batch_cost: 0.04164s, reader_cost: 0.00062, ips: 768.42271 samples/s, eta: 0:01:24
+[2023/10/17 05:44:26] ppcls INFO: [Train][Epoch 57/60][Iter: 101/509]lr(LinearWarmup): 0.00000117, MultiLabelLoss: 0.26005, loss: 0.26005, batch_cost: 0.04214s, reader_cost: 0.00013, ips: 759.29536 samples/s, eta: 0:01:21
+[2023/10/17 05:44:30] ppcls INFO: [Train][Epoch 57/60][Iter: 202/509]lr(LinearWarmup): 0.00000105, MultiLabelLoss: 0.24391, loss: 0.24391, batch_cost: 0.04118s, reader_cost: 0.00013, ips: 777.02697 samples/s, eta: 0:01:15
+[2023/10/17 05:44:34] ppcls INFO: [Train][Epoch 57/60][Iter: 303/509]lr(LinearWarmup): 0.00000094, MultiLabelLoss: 0.24883, loss: 0.24883, batch_cost: 0.04119s, reader_cost: 0.00012, ips: 776.79624 samples/s, eta: 0:01:11
+[2023/10/17 05:44:39] ppcls INFO: [Train][Epoch 57/60][Iter: 404/509]lr(LinearWarmup): 0.00000084, MultiLabelLoss: 0.25386, loss: 0.25386, batch_cost: 0.04136s, reader_cost: 0.00013, ips: 773.71454 samples/s, eta: 0:01:07
+[2023/10/17 05:44:43] ppcls INFO: [Train][Epoch 57/60][Iter: 505/509]lr(LinearWarmup): 0.00000074, MultiLabelLoss: 0.25512, loss: 0.25512, batch_cost: 0.04122s, reader_cost: 0.00013, ips: 776.37625 samples/s, eta: 0:01:03
+[2023/10/17 05:44:43] ppcls INFO: [Train][Epoch 57/60][Avg]MultiLabelLoss: 0.25559, loss: 0.25559
+[2023/10/17 05:44:43] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:44:43] ppcls INFO: [Train][Epoch 58/60][Iter: 0/509]lr(LinearWarmup): 0.00000073, MultiLabelLoss: 0.21486, loss: 0.21486, batch_cost: 0.04176s, reader_cost: 0.00060, ips: 766.35160 samples/s, eta: 0:01:03
+[2023/10/17 05:44:48] ppcls INFO: [Train][Epoch 58/60][Iter: 101/509]lr(LinearWarmup): 0.00000064, MultiLabelLoss: 0.25359, loss: 0.25359, batch_cost: 0.04115s, reader_cost: 0.00013, ips: 777.65778 samples/s, eta: 0:00:58
+[2023/10/17 05:44:52] ppcls INFO: [Train][Epoch 58/60][Iter: 202/509]lr(LinearWarmup): 0.00000055, MultiLabelLoss: 0.25894, loss: 0.25894, batch_cost: 0.04156s, reader_cost: 0.00013, ips: 770.01372 samples/s, eta: 0:00:55
+[2023/10/17 05:44:56] ppcls INFO: [Train][Epoch 58/60][Iter: 303/509]lr(LinearWarmup): 0.00000047, MultiLabelLoss: 0.25938, loss: 0.25938, batch_cost: 0.04139s, reader_cost: 0.00014, ips: 773.12008 samples/s, eta: 0:00:50
+[2023/10/17 05:45:00] ppcls INFO: [Train][Epoch 58/60][Iter: 404/509]lr(LinearWarmup): 0.00000040, MultiLabelLoss: 0.25885, loss: 0.25885, batch_cost: 0.04144s, reader_cost: 0.00014, ips: 772.23371 samples/s, eta: 0:00:46
+[2023/10/17 05:45:04] ppcls INFO: [Train][Epoch 58/60][Iter: 505/509]lr(LinearWarmup): 0.00000033, MultiLabelLoss: 0.26142, loss: 0.26142, batch_cost: 0.04141s, reader_cost: 0.00014, ips: 772.68905 samples/s, eta: 0:00:42
+[2023/10/17 05:45:05] ppcls INFO: [Train][Epoch 58/60][Avg]MultiLabelLoss: 0.26166, loss: 0.26166
+[2023/10/17 05:45:05] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:45:05] ppcls INFO: [Train][Epoch 59/60][Iter: 0/509]lr(LinearWarmup): 0.00000033, MultiLabelLoss: 0.11426, loss: 0.11426, batch_cost: 0.04197s, reader_cost: 0.00063, ips: 762.39556 samples/s, eta: 0:00:42
+[2023/10/17 05:45:09] ppcls INFO: [Train][Epoch 59/60][Iter: 101/509]lr(LinearWarmup): 0.00000026, MultiLabelLoss: 0.28197, loss: 0.28197, batch_cost: 0.04134s, reader_cost: 0.00013, ips: 774.05283 samples/s, eta: 0:00:37
+[2023/10/17 05:45:13] ppcls INFO: [Train][Epoch 59/60][Iter: 202/509]lr(LinearWarmup): 0.00000021, MultiLabelLoss: 0.27594, loss: 0.27594, batch_cost: 0.04118s, reader_cost: 0.00013, ips: 777.14735 samples/s, eta: 0:00:33
+[2023/10/17 05:45:17] ppcls INFO: [Train][Epoch 59/60][Iter: 303/509]lr(LinearWarmup): 0.00000016, MultiLabelLoss: 0.27087, loss: 0.27087, batch_cost: 0.04098s, reader_cost: 0.00013, ips: 780.82569 samples/s, eta: 0:00:29
+[2023/10/17 05:45:22] ppcls INFO: [Train][Epoch 59/60][Iter: 404/509]lr(LinearWarmup): 0.00000012, MultiLabelLoss: 0.26687, loss: 0.26687, batch_cost: 0.04097s, reader_cost: 0.00013, ips: 780.97053 samples/s, eta: 0:00:25
+[2023/10/17 05:45:26] ppcls INFO: [Train][Epoch 59/60][Iter: 505/509]lr(LinearWarmup): 0.00000008, MultiLabelLoss: 0.26435, loss: 0.26435, batch_cost: 0.04096s, reader_cost: 0.00013, ips: 781.27293 samples/s, eta: 0:00:21
+[2023/10/17 05:45:26] ppcls INFO: [Train][Epoch 59/60][Avg]MultiLabelLoss: 0.26366, loss: 0.26366
+[2023/10/17 05:45:26] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
+[2023/10/17 05:45:26] ppcls INFO: [Train][Epoch 60/60][Iter: 0/509]lr(LinearWarmup): 0.00000008, MultiLabelLoss: 0.10058, loss: 0.10058, batch_cost: 0.04149s, reader_cost: 0.00059, ips: 771.30610 samples/s, eta: 0:00:21
+[2023/10/17 05:45:31] ppcls INFO: [Train][Epoch 60/60][Iter: 101/509]lr(LinearWarmup): 0.00000005, MultiLabelLoss: 0.28027, loss: 0.28027, batch_cost: 0.04196s, reader_cost: 0.00014, ips: 762.68646 samples/s, eta: 0:00:17
+[2023/10/17 05:45:35] ppcls INFO: [Train][Epoch 60/60][Iter: 202/509]lr(LinearWarmup): 0.00000003, MultiLabelLoss: 0.25733, loss: 0.25733, batch_cost: 0.04232s, reader_cost: 0.00013, ips: 756.15342 samples/s, eta: 0:00:12
+[2023/10/17 05:45:39] ppcls INFO: [Train][Epoch 60/60][Iter: 303/509]lr(LinearWarmup): 0.00000001, MultiLabelLoss: 0.25806, loss: 0.25806, batch_cost: 0.04205s, reader_cost: 0.00013, ips: 760.99071 samples/s, eta: 0:00:08
+[2023/10/17 05:45:43] ppcls INFO: [Train][Epoch 60/60][Iter: 404/509]lr(LinearWarmup): 0.00000000, MultiLabelLoss: 0.26183, loss: 0.26183, batch_cost: 0.04171s, reader_cost: 0.00013, ips: 767.13582 samples/s, eta: 0:00:04
+[2023/10/17 05:45:47] ppcls INFO: [Train][Epoch 60/60][Iter: 505/509]lr(LinearWarmup): 0.00000000, MultiLabelLoss: 0.25978, loss: 0.25978, batch_cost: 0.04164s, reader_cost: 0.00013, ips: 768.42646 samples/s, eta: 0:00:00
+[2023/10/17 05:45:48] ppcls INFO: [Train][Epoch 60/60][Avg]MultiLabelLoss: 0.25958, loss: 0.25958
+[2023/10/17 05:45:48] ppcls INFO: [Eval][Epoch 60][Iter: 0/1024], batch_cost: 0.21887s, reader_cost: 0.20577, ips: 146.20285 images/sec
+[2023/10/17 05:45:50] ppcls INFO: [Eval][Epoch 60][Iter: 101/1024], batch_cost: 0.01935s, reader_cost: 0.00903, ips: 1653.65369 images/sec
+[2023/10/17 05:45:52] ppcls INFO: [Eval][Epoch 60][Iter: 202/1024], batch_cost: 0.01940s, reader_cost: 0.00937, ips: 1649.52001 images/sec
+[2023/10/17 05:45:54] ppcls INFO: [Eval][Epoch 60][Iter: 303/1024], batch_cost: 0.01953s, reader_cost: 0.00957, ips: 1638.29813 images/sec
+[2023/10/17 05:45:56] ppcls INFO: [Eval][Epoch 60][Iter: 404/1024], batch_cost: 0.01973s, reader_cost: 0.00989, ips: 1621.70370 images/sec
+[2023/10/17 05:45:58] ppcls INFO: [Eval][Epoch 60][Iter: 505/1024], batch_cost: 0.01965s, reader_cost: 0.00978, ips: 1628.64170 images/sec
+[2023/10/17 05:46:01] ppcls INFO: [Eval][Epoch 60][Iter: 606/1024], batch_cost: 0.02148s, reader_cost: 0.01179, ips: 1489.80226 images/sec
+[2023/10/17 05:46:04] ppcls INFO: [Eval][Epoch 60][Iter: 707/1024], batch_cost: 0.02224s, reader_cost: 0.01262, ips: 1438.57163 images/sec
+[2023/10/17 05:46:06] ppcls INFO: [Eval][Epoch 60][Iter: 808/1024], batch_cost: 0.02266s, reader_cost: 0.01307, ips: 1412.01088 images/sec
+[2023/10/17 05:46:09] ppcls INFO: [Eval][Epoch 60][Iter: 909/1024], batch_cost: 0.02315s, reader_cost: 0.01357, ips: 1382.42323 images/sec
+[2023/10/17 05:46:12] ppcls INFO: [Eval][Epoch 60][Iter: 1010/1024], batch_cost: 0.02367s, reader_cost: 0.01415, ips: 1352.18227 images/sec
+[2023/10/17 05:46:12] ppcls INFO: [Eval][Epoch 60][Avg]evalres: ma: 0.60580 label_f1: 0.26450 label_pos_recall: 0.31548 label_neg_recall: 0.89612 instance_f1: 0.67523 instance_acc: 0.51866 instance_prec: 0.69749 instance_recall: 0.65435
+[2023/10/17 05:46:12] ppcls INFO: [Eval][Epoch 60][best metric: 0.6086306326821938]
+[2023/10/17 05:46:12] ppcls INFO: [Eval][Epoch 60][Iter: 0/1024], batch_cost: 0.22529s, reader_cost: 0.20924, ips: 142.04122 images/sec
+[2023/10/17 05:46:14] ppcls INFO: [Eval][Epoch 60][Iter: 101/1024], batch_cost: 0.02061s, reader_cost: 0.01077, ips: 1552.36919 images/sec
+[2023/10/17 05:46:17] ppcls INFO: [Eval][Epoch 60][Iter: 202/1024], batch_cost: 0.02067s, reader_cost: 0.01112, ips: 1548.02803 images/sec
+[2023/10/17 05:46:19] ppcls INFO: [Eval][Epoch 60][Iter: 303/1024], batch_cost: 0.02096s, reader_cost: 0.01146, ips: 1526.56929 images/sec
+[2023/10/17 05:46:21] ppcls INFO: [Eval][Epoch 60][Iter: 404/1024], batch_cost: 0.02099s, reader_cost: 0.01152, ips: 1524.30246 images/sec
+[2023/10/17 05:46:23] ppcls INFO: [Eval][Epoch 60][Iter: 505/1024], batch_cost: 0.02065s, reader_cost: 0.01101, ips: 1550.00744 images/sec
+[2023/10/17 05:46:26] ppcls INFO: [Eval][Epoch 60][Iter: 606/1024], batch_cost: 0.02217s, reader_cost: 0.01263, ips: 1443.50655 images/sec
+[2023/10/17 05:46:28] ppcls INFO: [Eval][Epoch 60][Iter: 707/1024], batch_cost: 0.02282s, reader_cost: 0.01341, ips: 1402.20450 images/sec
+[2023/10/17 05:46:31] ppcls INFO: [Eval][Epoch 60][Iter: 808/1024], batch_cost: 0.02305s, reader_cost: 0.01368, ips: 1388.44857 images/sec
+[2023/10/17 05:46:34] ppcls INFO: [Eval][Epoch 60][Iter: 909/1024], batch_cost: 0.02368s, reader_cost: 0.01439, ips: 1351.17493 images/sec
+[2023/10/17 05:46:37] ppcls INFO: [Eval][Epoch 60][Iter: 1010/1024], batch_cost: 0.02396s, reader_cost: 0.01471, ips: 1335.42752 images/sec
+[2023/10/17 05:46:37] ppcls INFO: [Eval][Epoch 60][Avg]evalres: ma: 0.61170 label_f1: 0.27241 label_pos_recall: 0.32479 label_neg_recall: 0.89861 instance_f1: 0.68188 instance_acc: 0.52700 instance_prec: 0.70344 instance_recall: 0.66160
+[2023/10/17 05:46:37] ppcls INFO: [Eval][Epoch 60][best metric ema: 0.6140417540504042]
+[2023/10/17 05:46:37] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/epoch_60
+[2023/10/17 05:46:37] ppcls INFO: Already save model in ./output/Train_Market1501_test_PA100k_PETA_RAP2/PPLCNet_x1_0/latest
